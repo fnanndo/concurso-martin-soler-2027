@@ -65,7 +65,7 @@
           <li><a href="#historico" id="nav-history">Ediciones anteriores</a></li>
           <li><a href="#videos" id="nav-videos">Vídeos</a></li>
           <li><a href="#contacto" id="nav-contact">Contacto</a></li>
-          <li><a href="#contacto" id="nav-cta" class="nav-cta">Inscripciones 2027</a></li>
+          <li><a href="#mantente-informado" id="nav-cta" class="nav-cta">Inscripciones 2027</a></li>
         </ul>
       </nav>
     </div>
@@ -96,8 +96,8 @@
           <p class="hero-venue" id="heroVenue">Centre Cultural Ausiàs March · Polinyà de Xúquer (Valencia, España)</p>
 
           <div class="hero-actions">
-            <a href="#escenario" class="btn btn-crimson" id="heroCtaPrimary">Prepárate para participar</a>
-            <a href="#premios" class="btn btn-outline-dark" id="heroCtaSecondary">Ver premios y bases</a>
+            <a href="#mantente-informado" class="btn btn-crimson" id="heroCtaPrimary">Prepárate para participar</a>
+            <a href="#premios" class="btn btn-outline-cobalt" id="heroCtaSecondary">Ver premios y bases</a>
           </div>
 
           <div class="hero-meta-row">
@@ -116,28 +116,71 @@
             src="assets/img/brand/retrato_martin_soler.jpg"
             alt="Grabado clásico de Vicente Martín y Soler"
             fetchpriority="high"
-            width="460"
-            height="575"
+            width="440"
+            height="550"
           />
         </div>
       </div>
     </section>
 
-    <!-- ================= ANNIVERSARY STATS BAR ================= -->
+    <!-- ================= LIGHT ANNIVERSARY HIGHLIGHTS BAR ================= -->
     <div class="stats-strip">
       <div class="container stats-grid" id="statsGrid"></div>
     </div>
 
-    <!-- ================= DRAMATIC OPERA STAGE INVITATION ================= -->
-    <section id="escenario" class="stage-callout">
-      <div class="container stage-callout-grid">
-        <div>
-          <p class="stage-eyebrow" id="stageEyebrow">Tu escenario en 2027</p>
+    <!-- ================= FIXED EARLY "MANTENTE INFORMADO 2027" (FormSubmit) ================= -->
+    <section id="mantente-informado" class="alert-section" aria-labelledby="alertTitle">
+      <div class="container">
+        <div class="alert-card">
+          <div>
+            <span class="alert-kicker" id="alertKicker">Mantente informado · X Edición (2027)</span>
+            <h2 id="alertTitle">Sé el primero en saber cuándo abren las inscripciones</h2>
+            <p id="alertText"></p>
+            <ul class="alert-perks" id="alertPerks"></ul>
+          </div>
+
+          <form id="alertForm" class="alert-form">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <div class="alert-form-row">
+              <div class="field">
+                <label for="aName" id="aLblName">Nombre y apellidos</label>
+                <input type="text" id="aName" name="nombre" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="aEmail" id="aLblEmail">Correo electrónico</label>
+                <input type="email" id="aEmail" name="email" required autocomplete="email" />
+              </div>
+            </div>
+            <div class="alert-form-row">
+              <div class="field">
+                <label for="aVoice" id="aLblVoice">Cuerda / Perfil (opcional)</label>
+                <input type="text" id="aVoice" name="voz_perfil" />
+              </div>
+              <div class="field">
+                <label for="aCountry" id="aLblCountry">País (opcional)</label>
+                <input type="text" id="aCountry" name="pais" autocomplete="country-name" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-crimson" id="alertSubmitBtn">Quiero que me avisen</button>
+            <div id="alertFeedback" class="alert-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIGHT EDITORIAL STAGE & POSTER SHOWCASE ================= -->
+    <section id="escenario" class="stage-gallery">
+      <div class="container stage-gallery-grid">
+        <div class="stage-copy">
+          <div class="stage-photo-frame">
+            <img src="assets/img/editorial/hero_stage_carmim.jpg" alt="Escenario clásico de ópera con piano de cola" loading="lazy" />
+          </div>
+          <span class="sec-eyebrow" id="stageEyebrow">Tu escenario en 2027</span>
           <h2 id="stageTitle">Un escenario internacional ante directores artísticos, agentes y programadores de ópera</h2>
           <p id="stageText"></p>
           <div class="hero-actions" style="margin-bottom:0">
-            <a href="#contacto" class="btn btn-crimson" id="stageBtnNotify">Solicitar aviso de apertura</a>
-            <button type="button" class="btn btn-outline-light" id="stageBtnPoster">Ver cartel oficial X Edición</button>
+            <a href="#mantente-informado" class="btn btn-cobalt" id="stageBtnNotify">Solicitar aviso de apertura</a>
+            <button type="button" class="btn btn-outline-cobalt" id="stageBtnPoster">Ver cartel oficial X Edición</button>
           </div>
           <p class="stage-age-note" id="stageAgeNote"></p>
         </div>
@@ -146,12 +189,16 @@
           <button type="button" class="stage-poster-btn" id="stagePosterBtn" aria-label="Ampliar cartel oficial X Edición">
             <img id="stagePosterImg" src="assets/img/brand/cartel_x_es.jpg" alt="Cartel oficial X Edición" loading="lazy" />
           </button>
+          <div class="poster-caption">
+            <span>X Edición · 5–7 marzo 2027</span>
+            <button type="button" class="modal-close" id="stagePosterZoomBtn" style="padding:0.25rem 0.6rem;min-height:30px">Ampliar</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= PREMIOS (Reference IX Edition on Homepage!) ================= -->
-    <section id="premios" class="section section-parchment" aria-labelledby="prizesTitle">
+    <!-- ================= PREMIOS (Transparent IX Edition Reference Banner!) ================= -->
+    <section id="premios" class="section section-white" aria-labelledby="prizesTitle">
       <div class="container">
         <div class="sec-head">
           <div>
@@ -160,6 +207,14 @@
             <p class="sec-sub" id="prizesSub"></p>
           </div>
           <span class="ref-tag" id="prizesRefBadge">Referencia IX Edición · X Edición 2027 por confirmar</span>
+        </div>
+
+        <div class="prizes-disclaimer-banner">
+          <div>
+            <strong id="prizesBannerTitle">Premios de la edición anterior (2026) — Sujetos a cambios en 2027</strong>
+            <p id="prizesBannerText"></p>
+          </div>
+          <a href="#mantente-informado" class="btn btn-cobalt" id="prizesBannerBtn">Recibir premios 2027 al publicarse</a>
         </div>
 
         <p class="subsection-label" id="prizesMainLabel">Premios Principales</p>
@@ -188,7 +243,7 @@
             <span class="ref-tag" id="jury2027Badge">Próximamente</span>
             <h3 id="jury2027Title">Jurado Internacional · X Edición (2027)</h3>
             <p id="jury2027Text"></p>
-            <button type="button" class="btn btn-outline-dark" id="jury2027Btn">Ver Jurado de la IX Edición (2026)</button>
+            <button type="button" class="btn btn-outline-cobalt" id="jury2027Btn">Ver Jurado de la IX Edición (2026)</button>
           </aside>
         </div>
       </div>
@@ -244,7 +299,7 @@
             <p id="jornadasIntro" style="margin:0 0 1rem;color:var(--ink-soft)"></p>
             <p class="subsection-label" id="jornadasPrelimTitle" style="margin-bottom:0.5rem">Información preliminar</p>
             <ul class="jornadas-list" id="jornadasPrelimList"></ul>
-            <button type="button" class="btn btn-outline-dark" id="jornadasArchiveBtn" aria-expanded="false">Ver memoria de las V Jornadas (Abril 2026)</button>
+            <button type="button" class="btn btn-outline-cobalt" id="jornadasArchiveBtn" aria-expanded="false">Ver memoria de las V Jornadas (Abril 2026)</button>
             <div id="jornadasArchiveBox" class="jornadas-archive-box" hidden></div>
           </div>
         </div>
@@ -379,16 +434,22 @@
                 <textarea id="cMsg" required></textarea>
               </div>
               <div class="form-actions">
-                <button type="submit" class="btn btn-crimson" id="contactSubmitBtn">Abrir mensaje por correo</button>
-                <button type="button" class="btn btn-outline-dark" id="contactCopyBtn">Copiar mensaje</button>
-                <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+                <button type="submit" class="btn btn-crimson" id="contactSubmitBtn">Enviar mensaje</button>
+                <button type="button" class="btn btn-outline-cobalt" id="contactCopyBtn">Copiar mensaje</button>
               </div>
+              <div id="contactFeedback" class="alert-feedback" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- ================= DISCREET FLOATING 2027 ALERT PILL ================= -->
+  <a href="#mantente-informado" class="floating-alert-pill" id="floatingAlertPill">
+    <span class="floating-dot" aria-hidden="true"></span>
+    <span id="floatingAlertText">Aviso 2027</span>
+  </a>
 
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">

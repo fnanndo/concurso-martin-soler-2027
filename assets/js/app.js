@@ -119,13 +119,29 @@
     document.getElementById("cdHoursLbl").textContent = t.hero.hours;
     document.getElementById("cdMinsLbl").textContent = t.hero.mins;
 
-    // Stats strip
-    document.getElementById("statsGrid").innerHTML = t.stats.map(s => `
+    // Stats strip (using validated 2017-2027 milestone instead of unconfirmed prize figure)
+    const ex = (window.I18N_EXTRA && window.I18N_EXTRA[currentLang]) || window.I18N_EXTRA.es;
+    const statsList = t.stats.map((s, idx) => idx === 2 ? { value: ex.stat3Val, label: ex.stat3Lbl } : s);
+    document.getElementById("statsGrid").innerHTML = statsList.map(s => `
       <div class="stat-item">
         <span class="stat-val">${s.value}</span>
         <span class="stat-label">${s.label}</span>
       </div>
     `).join("");
+
+    // Fixed Stay Informed 2027 section & discreet floating pill
+    document.getElementById("alertKicker").textContent = ex.alert.kicker;
+    document.getElementById("alertTitle").textContent = ex.alert.title;
+    document.getElementById("alertText").textContent = ex.alert.text;
+    document.getElementById("alertPerks").innerHTML = ex.alert.perks.map(p => `<li>${p}</li>`).join("");
+    document.getElementById("aLblName").textContent = ex.alert.fName;
+    document.getElementById("aLblEmail").textContent = ex.alert.fEmail;
+    document.getElementById("aLblVoice").textContent = ex.alert.fVoice;
+    document.getElementById("aVoice").placeholder = ex.alert.fVoicePh;
+    document.getElementById("aLblCountry").textContent = ex.alert.fCountry;
+    document.getElementById("aCountry").placeholder = ex.alert.fCountryPh;
+    document.getElementById("alertSubmitBtn").textContent = ex.alert.btn;
+    document.getElementById("floatingAlertText").textContent = ex.floatingPill;
 
     // Stage Callout + Poster
     document.getElementById("stageEyebrow").textContent = t.stageCallout.eyebrow;
@@ -138,11 +154,14 @@
     posterThumb.src = meta.poster;
     posterThumb.alt = `${t.hero.line1} ${t.hero.composer}`;
 
-    // Prizes
+    // Prizes (with transparent 2026 reference banner)
     document.getElementById("prizesEyebrow").textContent = t.prizes.eyebrow;
     document.getElementById("prizesTitle").textContent = t.prizes.title;
     document.getElementById("prizesSub").textContent = t.prizes.subtitle;
     document.getElementById("prizesRefBadge").textContent = t.prizes.refBadge;
+    document.getElementById("prizesBannerTitle").textContent = ex.prizesBanner.title;
+    document.getElementById("prizesBannerText").textContent = ex.prizesBanner.text;
+    document.getElementById("prizesBannerBtn").textContent = ex.prizesBanner.btn;
     document.getElementById("prizesMainLabel").textContent = t.prizes.mainTitle;
     document.getElementById("prizesSpecialLabel").textContent = t.prizes.specialTitle;
 
@@ -448,7 +467,7 @@
   document.getElementById("newsModalClose").addEventListener("click", () => newsModal.close());
 
   // Poster modal triggers
-  ["stagePosterBtn", "stageBtnPoster"].forEach(id => {
+  ["stagePosterBtn", "stageBtnPoster", "stagePosterZoomBtn"].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener("click", () => {
@@ -532,28 +551,120 @@
   updateCountdown();
   setInterval(updateCountdown, 60000);
 
-  // ================= CONTACT & ALERT FORM =================
+  // ================= FORMSUBMIT HELPER (Alert email + full transcription) =================
+  const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/concurscantpx@gmail.com";
+
+  async function sendViaFormSubmit(payload) {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        ...payload,
+        _template: "table",
+        _captcha: "false"
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  // 1. Stay Informed 2027 Form
+  const alertForm = document.getElementById("alertForm");
+  const alertFeedback = document.getElementById("alertFeedback");
+  const alertSubmitBtn = document.getElementById("alertSubmitBtn");
+
+  alertForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const ex = (window.I18N_EXTRA && window.I18N_EXTRA[currentLang]) || window.I18N_EXTRA.es;
+    const name = document.getElementById("aName").value.trim();
+    const email = document.getElementById("aEmail").value.trim();
+    const voice = document.getElementById("aVoice").value.trim() || "No indicado";
+    const country = document.getElementById("aCountry").value.trim() || "No indicado";
+    const honey = alertForm.querySelector('input[name="_honey"]').value;
+    if (honey) return;
+
+    alertSubmitBtn.disabled = true;
+    alertSubmitBtn.textContent = ex.alert.sending;
+    alertFeedback.className = "alert-feedback";
+    alertFeedback.textContent = "";
+
+    try {
+      await sendViaFormSubmit({
+        _subject: `[ALERTA NUEVO REGISTRO 2027] ${name} solicita aviso de inscripciones`,
+        _replyto: email,
+        "Tipo de registro": "MANTENTE INFORMADO — Solicitud de aviso apertura X Edición 2027",
+        "Nombre completo": name,
+        "Correo electrónico": email,
+        "Cuerda / Perfil": voice,
+        "País": country,
+        "Idioma del visitante": currentLang.toUpperCase(),
+        "Fecha y hora": new Date().toLocaleString("es-ES")
+      });
+      alertFeedback.className = "alert-feedback is-ok";
+      alertFeedback.textContent = ex.alert.ok;
+      alertForm.reset();
+    } catch {
+      alertFeedback.className = "alert-feedback is-err";
+      alertFeedback.textContent = ex.alert.err;
+    } finally {
+      alertSubmitBtn.disabled = false;
+      alertSubmitBtn.textContent = ex.alert.btn;
+    }
+  });
+
+  // 2. Contact Form (also sends via FormSubmit with full transcription + copy button)
   function composeInquiry() {
     const name = document.getElementById("cName").value.trim() || "-";
     const email = document.getElementById("cEmail").value.trim() || "-";
     const topic = document.getElementById("cTopic").value;
     const msg = document.getElementById("cMsg").value.trim() || "-";
     return {
-      subject: `[X Concurso Martín y Soler 2027] ${topic}`,
+      name, email, topic, msg,
+      subject: `[ALERTA CONSULTA WEB 2027] ${topic} — ${name}`,
       body: `Nombre: ${name}\nEmail: ${email}\nMotivo: ${topic}\nIdioma: ${currentLang.toUpperCase()}\n\nMensaje:\n${msg}`
     };
   }
 
-  document.getElementById("contactForm").addEventListener("submit", (e) => {
+  const contactForm = document.getElementById("contactForm");
+  const contactFeedback = document.getElementById("contactFeedback");
+  const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const { subject, body } = composeInquiry();
-    window.location.href = `mailto:concurscantpx@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const ex = (window.I18N_EXTRA && window.I18N_EXTRA[currentLang]) || window.I18N_EXTRA.es;
+    const inq = composeInquiry();
+
+    contactSubmitBtn.disabled = true;
+    contactSubmitBtn.textContent = ex.contactSending;
+    contactFeedback.className = "alert-feedback";
+    contactFeedback.textContent = "";
+
+    try {
+      await sendViaFormSubmit({
+        _subject: inq.subject,
+        _replyto: inq.email,
+        "Tipo de registro": "CONSULTA / CONTACTO WEB — X Edición 2027",
+        "Nombre completo": inq.name,
+        "Correo electrónico": inq.email,
+        "Motivo": inq.topic,
+        "Mensaje transcrito": inq.msg,
+        "Idioma del visitante": currentLang.toUpperCase(),
+        "Fecha y hora": new Date().toLocaleString("es-ES")
+      });
+      contactFeedback.className = "alert-feedback is-ok";
+      contactFeedback.textContent = ex.contactSent;
+      contactForm.reset();
+    } catch {
+      window.location.href = `mailto:concurscantpx@gmail.com?subject=${encodeURIComponent(inq.subject)}&body=${encodeURIComponent(inq.body)}`;
+    } finally {
+      contactSubmitBtn.disabled = false;
+      contactSubmitBtn.textContent = DICT[currentLang].contact.fSubmit;
+    }
   });
 
   document.getElementById("contactCopyBtn").addEventListener("click", async () => {
     const { subject, body } = composeInquiry();
     const full = `${subject}\n\n${body}`;
-    const status = document.getElementById("copyStatus");
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(full);
@@ -565,9 +676,11 @@
         document.execCommand("copy");
         ta.remove();
       }
-      status.textContent = DICT[currentLang].contact.copied;
+      contactFeedback.className = "alert-feedback is-ok";
+      contactFeedback.textContent = DICT[currentLang].contact.copied;
     } catch {
-      status.textContent = "concurscantpx@gmail.com";
+      contactFeedback.className = "alert-feedback is-ok";
+      contactFeedback.textContent = "concurscantpx@gmail.com";
     }
   });
 

@@ -999,3 +999,232 @@ window.I18N = {
     close: "Закрыть"
   }
 };
+
+
+/* ================= ADDITIONS: STAY INFORMED + PRIZE VALIDATION + FORMSUBMIT (7 LANGS) ================= */
+window.I18N_EXTRA = {
+  es: {
+    stat3Val: "2017–2027",
+    stat3Lbl: "10 años impulsando voces líricas",
+    floatingPill: "Aviso 2027",
+    alert: {
+      kicker: "Mantente informado · X Edición (2027)",
+      title: "Sé el primero en saber cuándo abren las inscripciones",
+      text: "Estamos ultimando las bases oficiales y validando los premios de nuestra X Edición Aniversario. Déjanos tus datos y te avisaremos por correo electrónico en el mismo instante en que abramos la convocatoria.",
+      perks: [
+        "Aviso inmediato de apertura de inscripciones y plazos 2027",
+        "Bases oficiales y dotación definitiva de premios tan pronto se validen",
+        "Información sobre sesiones informativas online y Jornadas de septiembre"
+      ],
+      fName: "Nombre y apellidos",
+      fEmail: "Correo electrónico",
+      fVoice: "Cuerda / Perfil (opcional)",
+      fVoicePh: "Ej.: Soprano, Tenor, Profesor/a...",
+      fCountry: "País (opcional)",
+      fCountryPh: "Ej.: España, Brasil, México...",
+      btn: "Quiero que me avisen",
+      sending: "Enviando solicitud...",
+      ok: "¡Listo! Hemos registrado tu solicitud. Te avisaremos en cuanto se publiquen las bases y premios 2027.",
+      err: "No pudimos enviar automáticamente. Puedes escribirnos directamente a concurscantpx@gmail.com."
+    },
+    prizesBanner: {
+      title: "Premios de la edición anterior (2026) — Sujetos a cambios en 2027",
+      text: "La dotación definitiva de la X Edición (2027) está actualmente en fase de validación y puede sufrir modificaciones. Los premios que ves a continuación corresponden a la IX Edición (2026) a título orientativo.",
+      btn: "Recibir premios 2027 al publicarse"
+    },
+    contactSending: "Enviando mensaje...",
+    contactSent: "¡Mensaje enviado! Hemos recibido tu consulta y te responderemos muy pronto."
+  },
+  en: {
+    stat3Val: "2017–2027",
+    stat3Lbl: "10 years launching opera voices",
+    floatingPill: "2027 Alert",
+    alert: {
+      kicker: "Stay Informed · 10th Edition (2027)",
+      title: "Be the first to know when 2027 registration opens",
+      text: "We are finalizing the official rules and validating the 10th Anniversary prize awards. Leave your email below and we will notify you the moment applications open.",
+      perks: [
+        "Priority alert when 2027 online registration opens",
+        "Official rules and confirmed 2027 prizes as soon as finalized",
+        "Invitations to online Q&A sessions and September Symposium"
+      ],
+      fName: "Full name",
+      fEmail: "Email address",
+      fVoice: "Voice type / Role (optional)",
+      fVoicePh: "e.g. Soprano, Tenor, Teacher...",
+      fCountry: "Country (optional)",
+      fCountryPh: "e.g. Spain, UK, USA...",
+      btn: "Notify me when open",
+      sending: "Sending request...",
+      ok: "Done! We received your request and will email you as soon as 2027 rules and prizes are published.",
+      err: "Could not send automatically. Please email us directly at concurscantpx@gmail.com."
+    },
+    prizesBanner: {
+      title: "Previous Edition Prizes (2026) — Subject to change for 2027",
+      text: "The final prize awards for the 10th Edition (2027) are currently under validation and subject to change. The awards listed below are from the 9th Edition (2026) for reference only.",
+      btn: "Get 2027 prizes by email"
+    },
+    contactSending: "Sending message...",
+    contactSent: "Message sent! We have received your inquiry and will reply soon."
+  },
+  val: {
+    stat3Val: "2017–2027",
+    stat3Lbl: "10 anys impulsant veus líriques",
+    floatingPill: "Avís 2027",
+    alert: {
+      kicker: "Mantín-te informat · X Edició (2027)",
+      title: "Sigues el primer a saber quan òbriguen les inscripcions",
+      text: "Estem ultimant les bases oficials i validant els premis de la X Edició Aniversari. Deixa'ns el teu correu i t'avisarem tan prompte com s'òbriga la convocatòria.",
+      perks: [
+        "Avís immediat d'obertura d'inscripcions i terminis 2027",
+        "Bases oficials i dotació definitiva de premis en validar-se",
+        "Informació sobre sessions informatives i Jornades de setembre"
+      ],
+      fName: "Nom i cognoms",
+      fEmail: "Correu electrònic",
+      fVoice: "Corda / Perfil (opcional)",
+      fVoicePh: "Ex.: Soprano, Tenor, Professor/a...",
+      fCountry: "País (opcional)",
+      fCountryPh: "Ex.: Espanya, Itàlia...",
+      btn: "Vull rebre l'avís",
+      sending: "Enviant sol·licitud...",
+      ok: "Fet! Hem rebut la teua sol·licitud. T'avisarem tan prompte com es publiquen les bases i premis 2027.",
+      err: "No hem pogut enviar automàticament. Pots escriure'ns a concurscantpx@gmail.com."
+    },
+    prizesBanner: {
+      title: "Premis de l'edició anterior (2026) — Subjectes a canvis el 2027",
+      text: "La dotació definitiva de la X Edició (2027) està en fase de validació i pot patir modificacions. Els premis mostrats a continuació corresponen a la IX Edició (2026) com a referència orientativa.",
+      btn: "Rebre els premis 2027 per correu"
+    },
+    contactSending: "Enviant missatge...",
+    contactSent: "Missatge enviat! Hem rebut la teua consulta i et respondrem ben prompte."
+  },
+  pt: {
+    stat3Val: "2017–2027",
+    stat3Lbl: "10 anos impulsionando vozes líricas",
+    floatingPill: "Aviso 2027",
+    alert: {
+      kicker: "Mantenha-se informado · X Edição (2027)",
+      title: "Saiba em primeira mão quando abrirem as inscrições",
+      text: "Estamos finalizando o regulamento oficial e validando a premiação da X Edição Aniversário. Deixe seu e-mail e avisaremos assim que as inscrições e os prêmios definitivos forem divulgados.",
+      perks: [
+        "Aviso imediato da abertura de inscrições e prazos 2027",
+        "Regulamento oficial e premiação definitiva assim que validados",
+        "Informações sobre sessões informativas online e Jornadas de setembro"
+      ],
+      fName: "Nome completo",
+      fEmail: "E-mail",
+      fVoice: "Tipo vocal / Perfil (opcional)",
+      fVoicePh: "Ex.: Soprano, Tenor, Professor(a)...",
+      fCountry: "País (opcional)",
+      fCountryPh: "Ex.: Brasil, Portugal, Espanha...",
+      btn: "Quero ser avisado",
+      sending: "Enviando solicitação...",
+      ok: "Pronto! Recebemos seu cadastro e avisaremos por e-mail assim que o regulamento e os prêmios 2027 forem publicados.",
+      err: "Não foi possível enviar automaticamente. Você pode escrever para concurscantpx@gmail.com."
+    },
+    prizesBanner: {
+      title: "Prêmios da edição anterior (2026) — Sujeitos a alterações em 2027",
+      text: "A premiação definitiva da X Edição (2027) ainda está em fase de validação e pode sofrer alterações. Os valores exibidos abaixo são da edição passada (2026) apenas como referência orientativa.",
+      btn: "Receber prêmios 2027 por e-mail"
+    },
+    contactSending: "Enviando mensagem...",
+    contactSent: "Mensagem enviada! Recebemos seu contato e responderemos em breve."
+  },
+  fr: {
+    stat3Val: "2017–2027",
+    stat3Lbl: "10 ans au service des voix lyriques",
+    floatingPill: "Alerte 2027",
+    alert: {
+      kicker: "Restez informé · Xe Édition (2027)",
+      title: "Soyez averti dès l'ouverture des inscriptions 2027",
+      text: "Nous finalisons le règlement officiel et validons la dotation de notre Xe Édition Anniversaire. Laissez-nous votre e-mail pour recevoir l'annonce en avant-première.",
+      perks: [
+        "Alerte immédiate dès l'ouverture des candidatures 2027",
+        "Règlement officiel et dotation définitive dès validation",
+        "Dates des sessions d'information en ligne et des Journées de septembre"
+      ],
+      fName: "Nom complet",
+      fEmail: "Adresse e-mail",
+      fVoice: "Tessiture / Profil (optionnel)",
+      fVoicePh: "Ex. : Soprano, Ténor, Professeur...",
+      fCountry: "Pays (optionnel)",
+      fCountryPh: "Ex. : France, Belgique, Suisse...",
+      btn: "M'avertir à l'ouverture",
+      sending: "Envoi en cours...",
+      ok: "C'est noté ! Nous vous avertirons dès la publication du règlement et des prix 2027.",
+      err: "Envoi automatique impossible. Écrivez-nous directement à concurscantpx@gmail.com."
+    },
+    prizesBanner: {
+      title: "Prix de l'édition précédente (2026) — Sous réserve de modifications en 2027",
+      text: "La dotation définitive de la Xe Édition (2027) est en cours de validation et peut être modifiée. Les prix ci-dessous correspondent à la IXe Édition (2026) à titre indicatif.",
+      btn: "Recevoir les prix 2027 par e-mail"
+    },
+    contactSending: "Envoi du message...",
+    contactSent: "Message envoyé ! Nous avons bien reçu votre demande et vous répondrons rapidement."
+  },
+  de: {
+    stat3Val: "2017–2027",
+    stat3Lbl: "10 Jahre Förderung junger Opernstimmen",
+    floatingPill: "Info 2027",
+    alert: {
+      kicker: "Auf dem Laufenden bleiben · X. Ausgabe (2027)",
+      title: "Erfahren Sie als Erster, wann die Anmeldung 2027 startet",
+      text: "Wir finalisieren derzeit die offizielle Ausschreibung und bestätigen die Preise der X. Jubiläumsausgabe. Hinterlassen Sie Ihre E-Mail für eine sofortige Benachrichtigung.",
+      perks: [
+        "Sofortige Benachrichtigung zum Anmeldestart 2027",
+        "Offizielle Ausschreibung und endgültige Preise direkt nach Freigabe",
+        "Termine der Online-Infotreffen und der Fachtage im September"
+      ],
+      fName: "Vollständiger Name",
+      fEmail: "E-Mail-Adresse",
+      fVoice: "Stimmfach / Profil (optional)",
+      fVoicePh: "z. B. Sopran, Tenor, Pädagoge...",
+      fCountry: "Land (optional)",
+      fCountryPh: "z. B. Deutschland, Österreich...",
+      btn: "Benachrichtigung anfordern",
+      sending: "Wird gesendet...",
+      ok: "Vielen Dank! Wir benachrichtigen Sie, sobald Ausschreibung und Preise 2027 veröffentlicht sind.",
+      err: "Automatischer Versand fehlgeschlagen. Bitte schreiben Sie an concurscantpx@gmail.com."
+    },
+    prizesBanner: {
+      title: "Preise der letzten Ausgabe (2026) — Änderungen für 2027 vorbehalten",
+      text: "Die endgültige Preisdotierung der X. Ausgabe (2027) befindet sich derzeit in der Abstimmung und kann sich noch ändern. Die unten stehenden Preise dienen als Orientierung aus 2026.",
+      btn: "Preise 2027 per E-Mail erhalten"
+    },
+    contactSending: "Nachricht wird gesendet...",
+    contactSent: "Nachricht gesendet! Wir haben Ihre Anfrage erhalten und melden uns bald."
+  },
+  ru: {
+    stat3Val: "2017–2027",
+    stat3Lbl: "10 лет поддержки оперных голосов",
+    floatingPill: "Анонс 2027",
+    alert: {
+      kicker: "Будьте в курсе · X конкурс (2027)",
+      title: "Узнайте первыми об открытии регистрации 2027",
+      text: "Мы завершаем подготовку официального положения и утверждение премий X юбилейного конкурса. Оставьте свой e-mail, и мы сразу сообщим об открытии приёма заявок.",
+      perks: [
+        "Мгновенное уведомление об открытии регистрации и сроках 2027",
+        "Официальное положение и утверждённые премии сразу после публикации",
+        "Даты онлайн-консультаций и сентябрьского Симпозиума"
+      ],
+      fName: "Имя и фамилия",
+      fEmail: "Электронная почта",
+      fVoice: "Тип голоса / профиль (необязательно)",
+      fVoicePh: "Напр.: Сопрано, Тенор, Педагог...",
+      fCountry: "Страна (необязательно)",
+      fCountryPh: "Напр.: Испания, Германия...",
+      btn: "Сообщить об открытии",
+      sending: "Отправка...",
+      ok: "Готово! Мы получили ваш запрос и напишем сразу после публикации положения и премий 2027.",
+      err: "Не удалось отправить автоматически. Напишите нам напрямую: concurscantpx@gmail.com."
+    },
+    prizesBanner: {
+      title: "Премии прошлого конкурса (2026) — возможны изменения в 2027",
+      text: "Окончательный состав премий X конкурса (2027) находится на стадии утверждения и может быть изменён. Ниже приведены награды IX конкурса (2026) в качестве ориентира.",
+      btn: "Получить список премий 2027"
+    },
+    contactSending: "Отправка сообщения...",
+    contactSent: "Сообщение отправлено! Мы получили ваш запрос и скоро ответим."
+  }
+};
