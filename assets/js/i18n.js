@@ -973,7 +973,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Mantente informado · X Edición (2027)",
       title: "Sé el primero en saber cuándo abren las inscripciones",
-      text: "Estamos ultimando las bases oficiales y validando los premios de la X Edición. Déjanos tus datos y te avisaremos por correo electrónico en el mismo instante en que abramos la convocatoria.",
+      text: "Introduce tu correo electrónico y te avisaremos en cuanto se abra el concurso, además de enviarte más información sobre la X Edición.",
       perks: [
         "Aviso inmediato de apertura de inscripciones y plazos 2027",
         "Bases oficiales y dotación definitiva de premios tan pronto se validen",
@@ -981,6 +981,7 @@ window.I18N_EXTRA = {
       ],
       fName: "Nombre y apellidos",
       fEmail: "Correo electrónico",
+      fEmailPh: "tu@correo.com",
       fVoice: "Cuerda / Perfil (opcional)",
       fVoicePh: "Ej.: Soprano, Tenor...",
       fCountry: "País (opcional)",
@@ -1015,7 +1016,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Stay Informed · 10th Edition (2027)",
       title: "Be the first to know when 2027 registration opens",
-      text: "We are finalizing the official rules and validating the 10th Edition prize awards. Leave your email below and we will notify you the moment applications open.",
+      text: "Enter your email address and we will notify you as soon as the competition opens, along with further updates about the 10th Edition.",
       perks: [
         "Priority alert when 2027 online registration opens",
         "Official rules and confirmed 2027 prizes as soon as finalized",
@@ -1023,6 +1024,7 @@ window.I18N_EXTRA = {
       ],
       fName: "Full name",
       fEmail: "Email address",
+      fEmailPh: "you@email.com",
       fVoice: "Voice type / Role (optional)",
       fVoicePh: "e.g. Soprano, Tenor...",
       fCountry: "Country (optional)",
@@ -1057,7 +1059,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Mantín-te informat · X Edició (2027)",
       title: "Sigues el primer a saber quan òbriguen les inscripcions",
-      text: "Estem ultimant les bases oficials i validant els premis de la X Edició. Deixa'ns el teu correu i t'avisarem tan prompte com s'òbriga la convocatòria.",
+      text: "Introdueix el teu correu electrònic i t'avisarem tan prompte com s'òbriga el concurs, a més d'enviar-te més informació sobre la X Edició.",
       perks: [
         "Avís immediat d'obertura d'inscripcions i terminis 2027",
         "Bases oficials i dotació definitiva de premis en validar-se",
@@ -1065,6 +1067,7 @@ window.I18N_EXTRA = {
       ],
       fName: "Nom i cognoms",
       fEmail: "Correu electrònic",
+      fEmailPh: "el-teu@correu.com",
       fVoice: "Corda / Perfil (opcional)",
       fVoicePh: "Ex.: Soprano, Tenor...",
       fCountry: "País (opcional)",
@@ -1099,7 +1102,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Mantenha-se informado · X Edição (2027)",
       title: "Saiba em primeira mão quando abrirem as inscrições",
-      text: "Estamos finalizando o regulamento oficial e validando a premiação da X Edição Aniversário. Deixe seu e-mail e avisaremos assim que as inscrições e os prêmios definitivos forem divulgados.",
+      text: "Coloque seu e-mail e avisaremos assim que o concurso for aberto, junto com mais informações sobre a X Edição.",
       perks: [
         "Aviso imediato da abertura de inscrições e prazos 2027",
         "Regulamento oficial e premiação definitiva assim que validados",
@@ -1107,6 +1110,7 @@ window.I18N_EXTRA = {
       ],
       fName: "Nome completo",
       fEmail: "E-mail",
+      fEmailPh: "voce@email.com",
       fVoice: "Tipo vocal / Perfil (opcional)",
       fVoicePh: "Ex.: Soprano, Tenor...",
       fCountry: "País (opcional)",
@@ -1141,7 +1145,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Restez informé · Xe Édition (2027)",
       title: "Soyez averti dès l'ouverture des inscriptions 2027",
-      text: "Nous finalisons le règlement officiel et validons la dotation de notre Xe Édition Anniversaire. Laissez-nous votre e-mail pour recevoir l'annonce en avant-première.",
+      text: "Saisissez votre adresse e-mail pour être averti dès l'ouverture du concours et recevoir plus d'informations sur la Xe Édition.",
       perks: [
         "Alerte immédiate dès l'ouverture des candidatures 2027",
         "Règlement officiel et dotation définitive dès validation",
@@ -1149,6 +1153,7 @@ window.I18N_EXTRA = {
       ],
       fName: "Nom complet",
       fEmail: "Adresse e-mail",
+      fEmailPh: "vous@email.com",
       fVoice: "Tessiture / Profil (optionnel)",
       fVoicePh: "Ex. : Soprano, Ténor...",
       fCountry: "Pays (optionnel)",
@@ -1183,7 +1188,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Auf dem Laufenden bleiben · X. Ausgabe (2027)",
       title: "Erfahren Sie als Erster, wann die Anmeldung 2027 startet",
-      text: "Wir finalisieren derzeit die offizielle Ausschreibung und bestätigen die Preise der X. Ausgabe. Hinterlassen Sie Ihre E-Mail für eine sofortige Benachrichtigung.",
+      text: "Geben Sie Ihre E-Mail-Adresse ein, um sofort zum Start des Wettbewerbs benachrichtigt zu werden und weitere Infos zur X. Ausgabe zu erhalten.",
       perks: [
         "Sofortige Benachrichtigung zum Anmeldestart 2027",
         "Offizielle Ausschreibung und endgültige Preise direkt nach Freigabe",
@@ -1191,6 +1196,7 @@ window.I18N_EXTRA = {
       ],
       fName: "Vollständiger Name",
       fEmail: "E-Mail-Adresse",
+      fEmailPh: "sie@email.de",
       fVoice: "Stimmfach / Profil (optional)",
       fVoicePh: "z. B. Sopran, Tenor...",
       fCountry: "Land (optional)",
@@ -1225,7 +1231,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Будьте в курсе · X конкурс (2027)",
       title: "Узнайте первыми об открытии регистрации 2027",
-      text: "Мы завершаем подготовку официального положения и утверждение премий X конкурса. Оставьте свой e-mail, и мы сразу сообщим об открытии приёма заявок.",
+      text: "Введите свой e-mail — мы сообщим вам об открытии конкурса и отправим дополнительную информацию о X конкурсе.",
       perks: [
         "Мгновенное уведомление об открытии регистрации и сроках 2027",
         "Официальное положение и утверждённые премии сразу после публикации",
@@ -1233,6 +1239,7 @@ window.I18N_EXTRA = {
       ],
       fName: "Имя и фамилия",
       fEmail: "Электронная почта",
+      fEmailPh: "name@email.com",
       fVoice: "Тип голоса / профиль (необязательно)",
       fVoicePh: "Напр.: Сопрано, Тенор...",
       fCountry: "Страна (необязательно)",

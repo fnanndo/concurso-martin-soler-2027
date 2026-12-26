@@ -143,25 +143,9 @@
 
           <form id="alertForm" class="alert-form">
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-            <div class="alert-form-row">
-              <div class="field">
-                <label for="aName" id="aLblName">Nombre y apellidos</label>
-                <input type="text" id="aName" name="nombre" required autocomplete="name" />
-              </div>
-              <div class="field">
-                <label for="aEmail" id="aLblEmail">Correo electrónico</label>
-                <input type="email" id="aEmail" name="email" required autocomplete="email" />
-              </div>
-            </div>
-            <div class="alert-form-row">
-              <div class="field">
-                <label for="aVoice" id="aLblVoice">Cuerda / Perfil (opcional)</label>
-                <input type="text" id="aVoice" name="voz_perfil" />
-              </div>
-              <div class="field">
-                <label for="aCountry" id="aLblCountry">País (opcional)</label>
-                <input type="text" id="aCountry" name="pais" autocomplete="country-name" />
-              </div>
+            <div class="field">
+              <label for="aEmail" id="aLblEmail">Correo electrónico</label>
+              <input type="email" id="aEmail" name="email" placeholder="tu@correo.com" required autocomplete="email" />
             </div>
             <button type="submit" class="btn btn-crimson" id="alertSubmitBtn">Quiero que me avisen</button>
             <div id="alertFeedback" class="alert-feedback" role="status" aria-live="polite"></div>

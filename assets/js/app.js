@@ -135,12 +135,9 @@
     document.getElementById("alertTitle").textContent = ex.alert.title;
     document.getElementById("alertText").textContent = ex.alert.text;
     document.getElementById("alertPerks").innerHTML = ex.alert.perks.map(p => `<li>${p}</li>`).join("");
-    document.getElementById("aLblName").textContent = ex.alert.fName;
     document.getElementById("aLblEmail").textContent = ex.alert.fEmail;
-    document.getElementById("aLblVoice").textContent = ex.alert.fVoice;
-    document.getElementById("aVoice").placeholder = ex.alert.fVoicePh;
-    document.getElementById("aLblCountry").textContent = ex.alert.fCountry;
-    document.getElementById("aCountry").placeholder = ex.alert.fCountryPh;
+    const aEmailInput = document.getElementById("aEmail");
+    if (aEmailInput && ex.alert.fEmailPh) aEmailInput.placeholder = ex.alert.fEmailPh;
     document.getElementById("alertSubmitBtn").textContent = ex.alert.btn;
     document.getElementById("floatingAlertText").textContent = ex.floatingPill;
     const heroRibbon = document.getElementById("heroRibbon");
@@ -597,10 +594,7 @@
   alertForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const ex = (window.I18N_EXTRA && window.I18N_EXTRA[currentLang]) || window.I18N_EXTRA.es;
-    const name = document.getElementById("aName").value.trim();
     const email = document.getElementById("aEmail").value.trim();
-    const voice = document.getElementById("aVoice").value.trim() || "No indicado";
-    const country = document.getElementById("aCountry").value.trim() || "No indicado";
     const honey = alertForm.querySelector('input[name="_honey"]').value;
     if (honey) return;
 
@@ -611,13 +605,10 @@
 
     try {
       await sendViaFormSubmit({
-        _subject: `[ALERTA NUEVO REGISTRO 2027] ${name} solicita aviso de inscripciones`,
+        _subject: `[ALERTA NUEVO REGISTRO 2027] ${email} solicita aviso de apertura`,
         _replyto: email,
-        "Tipo de registro": "MANTENTE INFORMADO — Solicitud de aviso apertura X Edición 2027",
-        "Nombre completo": name,
+        "Tipo de registro": "MANTENTE INFORMADO — Aviso apertura X Edición 2027",
         "Correo electrónico": email,
-        "Cuerda / Perfil": voice,
-        "País": country,
         "Idioma del visitante": currentLang.toUpperCase(),
         "Fecha y hora": new Date().toLocaleString("es-ES")
       });
