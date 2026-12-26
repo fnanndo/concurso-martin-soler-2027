@@ -106,7 +106,8 @@
     document.getElementById("nav-cta").textContent = t.nav.cta;
 
     // Hero
-    document.getElementById("heroKicker").textContent = t.hero.kicker;
+    const heroKickerEl = document.getElementById("heroKicker");
+    if (heroKickerEl) heroKickerEl.textContent = t.hero.kicker;
     document.getElementById("heroLine1").textContent = t.hero.line1;
     document.getElementById("heroComposer").textContent = t.hero.composer;
     document.getElementById("heroSubtitle").textContent = t.hero.subtitle;
@@ -183,13 +184,23 @@
       </article>
     `).join("");
 
-    document.getElementById("prizesSpecialGrid").innerHTML = t.prizes.special.map(sp => `
-      <article class="special-card">
-        <h4>${sp.name}</h4>
-        <span class="special-val">${sp.value}</span>
-        <p>${sp.desc}</p>
-      </article>
-    `).join("");
+    const spNotice = document.getElementById("prizesSpecialNotice");
+    if (spNotice) {
+      spNotice.innerHTML = `
+        <div class="prizes-special-notice-copy">
+          <h4>${ex.specialNotice.title}</h4>
+          <p>${ex.specialNotice.text}</p>
+        </div>
+        <button type="button" class="btn btn-outline-cobalt" id="specialRef2026Btn">${ex.specialNotice.btn}</button>
+      `;
+      document.getElementById("specialRef2026Btn").addEventListener("click", () => {
+        activeEditionYear = "2026";
+        renderHistoryTabs();
+        renderEditionDetail();
+        const hist = document.getElementById("historico");
+        if (hist) hist.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
 
     // Program & Jury 2027
     document.getElementById("progEyebrow").textContent = t.program.eyebrow;

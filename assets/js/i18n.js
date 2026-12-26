@@ -16,7 +16,7 @@ window.I18N_LANGS = [
 window.I18N = {
   es: {
     pageTitle: "X Concurso Internacional de Canto «Martín y Soler» · 2027 · Polinyà de Xúquer",
-    topBarDates: "X EDICIÓN ANIVERSARIO · 5 – 7 DE MARZO DE 2027 · POLINYÀ DE XÚQUER (VALENCIA)",
+    topBarDates: "X EDICIÓN · 5 – 7 DE MARZO DE 2027 · POLINYÀ DE XÚQUER (VALENCIA)",
     langLabel: "Idioma",
     nav: {
       home: "Inicio",
@@ -31,7 +31,7 @@ window.I18N = {
       cta: "Inscripciones 2027"
     },
     hero: {
-      kicker: "X EDICIÓN ANIVERSARIO · MÚSICA · VOZ · ÓPERA",
+      kicker: "",
       line1: "CONCURSO INTERNACIONAL DE CANTO",
       composer: "Martín y Soler",
       subtitle: "Diez ediciones impulsando las grandes voces líricas del mañana desde el corazón de Valencia.",
@@ -44,7 +44,7 @@ window.I18N = {
       days: "Días", hours: "Horas", mins: "Min"
     },
     stats: [
-      { value: "X", label: "Edición Aniversario (2017–2027)" },
+      { value: "X", label: "Décima Edición (2017–2027)" },
       { value: "18–35", label: "Años · Todas las nacionalidades" },
       { value: "+8.000 €", label: "En premios, recitales y contratos*" },
       { value: "9", label: "Ediciones internacionales celebradas" }
@@ -52,30 +52,24 @@ window.I18N = {
     stageCallout: {
       eyebrow: "Tu escenario en 2027",
       title: "Un escenario internacional ante directores artísticos, agentes y programadores de ópera",
-      text: "El Concurso Internacional de Canto «Martín y Soler» abre las puertas del circuito profesional a cantantes líricos de todo el mundo. Muy pronto publicaremos las bases oficiales y la apertura de inscripciones para nuestra X Edición Aniversario.",
+      text: "El Concurso Internacional de Canto «Martín y Soler» abre las puertas del circuito profesional a cantantes líricos de todo el mundo. Muy pronto publicaremos las bases oficiales y la apertura de inscripciones para la X Edición.",
       btnNotify: "Solicitar aviso de apertura",
       btnPoster: "Ver cartel oficial X Edición",
       ageNote: "Dirigido a cantantes de entre 18 y 35 años de cualquier nacionalidad · Homenaje a Vicente Martín y Soler (1754–1806)"
     },
     prizes: {
-      eyebrow: "Dotación y proyección profesional",
-      title: "Premios del Concurso",
+      eyebrow: "Referencia de la edición pasada (2026)",
+      title: "Premios (Referencia 2026)",
       subtitle: "Premios económicos, recitales en temporada, proyección internacional y premios especiales. Dotación de referencia de la IX Edición; la dotación definitiva de la X Edición (2027) se confirmará en las bases oficiales próximamente.",
-      refBadge: "Referencia IX Edición · X Edición 2027 por confirmar",
-      mainTitle: "Premios Principales",
-      specialTitle: "Premios Especiales y Contratos Artísticos",
+      refBadge: "Edición pasada (2026) · 2027 por confirmar",
+      mainTitle: "Premios Principales (referencia 2026)",
+      specialTitle: "Premios Especiales",
       main: [
         { rank: "1.er Premio Absoluto", amount: "3.500 €", detail: "Dotación económica, diploma acreditativo y recital en la temporada siguiente." },
         { rank: "2.º Premio", amount: "2.000 €", detail: "Dotación económica, diploma acreditativo y recital en la temporada siguiente." },
         { rank: "3.er Premio", amount: "750 € – 1.000 €", detail: "Dotación económica y diploma acreditativo (dotación 2027 por confirmar en bases)." }
       ],
-      special: [
-        { name: "Premio «Claudia Montero»", value: "750 € + Publicación", desc: "A la mejor interpretación de una obra de mujer compositora en la fase final, más publicación de artículo en la revista Foro de Investigaciones Musicales." },
-        { name: "Premios «Harmonia del Parnàs»", value: "500 € + Concierto", desc: "Modalidad Nacional (concierto en España) y Modalidad Internacional (concierto en el extranjero)." },
-        { name: "Premio Zelaya Artists", value: "Representación artística", desc: "Contrato de representación exclusiva con la agencia internacional Zelaya Artists." },
-        { name: "Premio del Público", value: "300 €", desc: "Otorgado por votación del público asistente a la Gran Final en Polinyà de Xúquer." },
-        { name: "Premio «Silvia Chicano»", value: "Recital en Costa Rica", desc: "Invitación a recital lírico internacional en Costa Rica." }
-      ]
+      special: []
     },
     program: {
       eyebrow: "Calendario X Edición · 2027",
@@ -178,7 +172,7 @@ window.I18N = {
 
   en: {
     pageTitle: "10th International Singing Competition «Martín y Soler» · 2027 · Polinyà de Xúquer",
-    topBarDates: "10TH ANNIVERSARY EDITION · 5 – 7 MARCH 2027 · POLINYÀ DE XÚQUER (VALENCIA, SPAIN)",
+    topBarDates: "10TH EDITION · 5 – 7 MARCH 2027 · POLINYÀ DE XÚQUER (VALENCIA, SPAIN)",
     langLabel: "Language",
     nav: {
       home: "Home", prizes: "Prizes", bases: "Rules", program: "Schedule",
@@ -186,7 +180,7 @@ window.I18N = {
       contact: "Contact", cta: "2027 Registration"
     },
     hero: {
-      kicker: "10TH ANNIVERSARY EDITION · MUSIC · VOICE · OPERA",
+      kicker: "",
       line1: "INTERNATIONAL SINGING COMPETITION",
       composer: "Martín y Soler",
       subtitle: "Ten editions launching tomorrow's leading opera voices from the heart of Valencia.",
@@ -199,7 +193,7 @@ window.I18N = {
       days: "Days", hours: "Hours", mins: "Min"
     },
     stats: [
-      { value: "X", label: "Anniversary Edition (2017–2027)" },
+      { value: "X", label: "10th Edition (2017–2027)" },
       { value: "18–35", label: "Age · All nationalities welcome" },
       { value: "+8,000 €", label: "In prizes, recitals & contracts*" },
       { value: "9", label: "International editions held" }
@@ -213,24 +207,18 @@ window.I18N = {
       ageNote: "Open to classical singers aged 18–35 of any nationality · Tribute to Vicente Martín y Soler (1754–1806)"
     },
     prizes: {
-      eyebrow: "Awards & Career Projection",
-      title: "Competition Prizes",
+      eyebrow: "Reference from last year's edition (2026)",
+      title: "Prizes (2026 Reference)",
       subtitle: "Cash awards, season recitals, international concert engagements, and special prizes. Reference awards from the 9th Edition; final 2027 awards will be confirmed in the upcoming official rules.",
-      refBadge: "9th Edition Reference · 2027 Awards to be confirmed",
-      mainTitle: "Main Prizes",
-      specialTitle: "Special Prizes & Artistic Contracts",
+      refBadge: "Last year's edition (2026) · 2027 to be confirmed",
+      mainTitle: "Main Prizes (2026 reference)",
+      specialTitle: "Special Prizes",
       main: [
         { rank: "1st Absolute Prize", amount: "3,500 €", detail: "Cash award, official diploma, and recital in the following season." },
         { rank: "2nd Prize", amount: "2,000 €", detail: "Cash award, official diploma, and recital in the following season." },
         { rank: "3rd Prize", amount: "750 € – 1,000 €", detail: "Cash award and official diploma (2027 allocation to be confirmed in rules)." }
       ],
-      special: [
-        { name: "«Claudia Montero» Prize", value: "750 € + Publication", desc: "Best performance of a work by a woman composer in the Final, plus an article in Foro de Investigaciones Musicales." },
-        { name: "«Harmonia del Parnàs» Prizes", value: "500 € + Concert", desc: "National Prize (concert in Spain) and International Prize (concert abroad)." },
-        { name: "Zelaya Artists Prize", value: "Artist Management", desc: "Exclusive artist representation contract with international agency Zelaya Artists." },
-        { name: "Audience Prize", value: "300 €", desc: "Awarded by audience vote at the Grand Final in Polinyà de Xúquer." },
-        { name: "«Silvia Chicano» Prize", value: "Recital in Costa Rica", desc: "Invitation to perform an international vocal recital in Costa Rica." }
-      ]
+      special: []
     },
     program: {
       eyebrow: "10th Edition Calendar · 2027",
@@ -326,7 +314,7 @@ window.I18N = {
 
   val: {
     pageTitle: "X Concurs Internacional de Cant «Martín i Soler» · 2027 · Polinyà de Xúquer",
-    topBarDates: "X EDICIÓ ANIVERSARI · 5 – 7 DE MARÇ DE 2027 · POLINYÀ DE XÚQUER (VALÈNCIA)",
+    topBarDates: "X EDICIÓ · 5 – 7 DE MARÇ DE 2027 · POLINYÀ DE XÚQUER (VALÈNCIA)",
     langLabel: "Idioma",
     nav: {
       home: "Inici", prizes: "Premis", bases: "Bases", program: "Programa",
@@ -334,7 +322,7 @@ window.I18N = {
       contact: "Contacte", cta: "Inscripcions 2027"
     },
     hero: {
-      kicker: "X EDICIÓ ANIVERSARI · MÚSICA · VEU · ÒPERA",
+      kicker: "",
       line1: "CONCURS INTERNACIONAL DE CANT",
       composer: "Martín i Soler",
       subtitle: "Deu edicions impulsant les grans veus líriques del futur des del cor de València.",
@@ -347,7 +335,7 @@ window.I18N = {
       days: "Dies", hours: "Hores", mins: "Min"
     },
     stats: [
-      { value: "X", label: "Edició Aniversari (2017–2027)" },
+      { value: "X", label: "Desena Edició (2017–2027)" },
       { value: "18–35", label: "Anys · Totes les nacionalitats" },
       { value: "+8.000 €", label: "En premis, recitals i contractes*" },
       { value: "9", label: "Edicions internacionals celebrades" }
@@ -355,30 +343,24 @@ window.I18N = {
     stageCallout: {
       eyebrow: "El teu escenari el 2027",
       title: "Un escenari internacional davant directors artístics, agents i programadors d'òpera",
-      text: "El Concurs Internacional de Cant «Martín i Soler» obri les portes del circuit professional a cantants lírics de tot el món. Molt prompte publicarem les bases oficials i l'obertura d'inscripcions de la X Edició Aniversari.",
+      text: "El Concurs Internacional de Cant «Martín i Soler» obri les portes del circuit professional a cantants lírics de tot el món. Molt prompte publicarem les bases oficials i l'obertura d'inscripcions de la X Edició.",
       btnNotify: "Sol·licitar avís d'obertura",
       btnPoster: "Veure cartell oficial X Edició",
       ageNote: "Dirigit a cantants entre 18 i 35 anys de qualsevol nacionalitat · Homenatge a Vicent Martín i Soler (1754–1806)"
     },
     prizes: {
-      eyebrow: "Dotació i projecció professional",
-      title: "Premis del Concurs",
+      eyebrow: "Referència de l'edició passada (2026)",
+      title: "Premis (Referència 2026)",
       subtitle: "Premis econòmics, recitals de temporada, projecció internacional i premis especials. Dotació de referència de la IX Edició; la dotació definitiva de la X Edició (2027) es confirmarà pròximament en les bases oficials.",
-      refBadge: "Referència IX Edició · X Edició 2027 per confirmar",
-      mainTitle: "Premis Principals",
-      specialTitle: "Premis Especials i Contractes Artístics",
+      refBadge: "Edició passada (2026) · 2027 per confirmar",
+      mainTitle: "Premis Principals (referència 2026)",
+      specialTitle: "Premis Especials",
       main: [
         { rank: "1r Premi Absolut", amount: "3.500 €", detail: "Dotació econòmica, diploma acreditatiu i recital en la temporada següent." },
         { rank: "2n Premi", amount: "2.000 €", detail: "Dotació econòmica, diploma acreditatiu i recital en la temporada següent." },
         { rank: "3r Premi", amount: "750 € – 1.000 €", detail: "Dotació econòmica i diploma acreditatiu (dotació 2027 per confirmar en bases)." }
       ],
-      special: [
-        { name: "Premi «Claudia Montero»", value: "750 € + Publicació", desc: "A la millor interpretació d'una obra de dona compositora en la fase final, més publicació en Foro de Investigaciones Musicales." },
-        { name: "Premis «Harmonia del Parnàs»", value: "500 € + Concert", desc: "Modalitat Nacional (concert a Espanya) i Modalitat Internacional (concert a l'estranger)." },
-        { name: "Premi Zelaya Artists", value: "Representació artística", desc: "Contracte de representació exclusiva amb l'agència internacional Zelaya Artists." },
-        { name: "Premi del Públic", value: "300 €", desc: "Atorgat per votació del públic assistent a la Gran Final a Polinyà de Xúquer." },
-        { name: "Premi «Silvia Chicano»", value: "Recital a Costa Rica", desc: "Invitació a un recital líric internacional a Costa Rica." }
-      ]
+      special: []
     },
     program: {
       eyebrow: "Calendari X Edició · 2027",
@@ -496,24 +478,18 @@ window.I18N = {
       ageNote: "Destinado a cantores de 18 a 35 anos de qualquer nacionalidade · Homenagem a Vicente Martín y Soler (1754–1806)"
     },
     prizes: {
-      eyebrow: "Premiação e projeção internacional",
-      title: "Prêmios do Concurso",
+      eyebrow: "Referência da edição passada (2026)",
+      title: "Prêmios (Referência 2026)",
       subtitle: "Prêmios em dinheiro, recitais em temporada, concertos internacionais e prêmios especiais. Valores de referência da IX Edição; a premiação oficial da X Edição (2027) será confirmada em breve no regulamento.",
-      refBadge: "Referência IX Edição · X Edição 2027 a confirmar",
-      mainTitle: "Prêmios Principais",
-      specialTitle: "Prêmios Especiais e Contratos Artísticos",
+      refBadge: "Edição passada (2026) · 2027 a confirmar",
+      mainTitle: "Prêmios Principais (referência 2026)",
+      specialTitle: "Prêmios Especiais",
       main: [
         { rank: "1º Prêmio Absoluto", amount: "3.500 €", detail: "Prêmio em dinheiro, diploma oficial e recital na temporada seguinte." },
         { rank: "2º Prêmio", amount: "2.000 €", detail: "Prêmio em dinheiro, diploma oficial e recital na temporada seguinte." },
         { rank: "3º Prêmio", amount: "750 € – 1.000 €", detail: "Prêmio em dinheiro e diploma oficial (definição 2027 a confirmar no regulamento)." }
       ],
-      special: [
-        { name: "Prêmio «Claudia Montero»", value: "750 € + Publicação", desc: "Melhor interpretação de obra de mulher compositora na final, além da publicação de artigo na revista Foro de Investigaciones Musicales." },
-        { name: "Prêmios «Harmonia del Parnàs»", value: "500 € + Concerto", desc: "Modalidade Nacional (concerto na Espanha) e Modalidade Internacional (concerto no exterior)." },
-        { name: "Prêmio Zelaya Artists", value: "Agenciamento artístico", desc: "Contrato de representação exclusiva com a agência internacional Zelaya Artists." },
-        { name: "Prêmio do Público", value: "300 €", desc: "Escolhido por votação do público presente na Grande Final em Polinyà de Xúquer." },
-        { name: "Prêmio «Silvia Chicano»", value: "Recital na Costa Rica", desc: "Convite para recital lírico internacional na Costa Rica." }
-      ]
+      special: []
     },
     program: {
       eyebrow: "Calendário X Edição · 2027",
@@ -631,24 +607,18 @@ window.I18N = {
       ageNote: "Ouvert aux artistes lyriques de 18 à 35 ans de toute nationalité · Hommage à Vicente Martín y Soler (1754–1806)"
     },
     prizes: {
-      eyebrow: "Dotation et rayonnement",
-      title: "Prix du Concours",
+      eyebrow: "Référence de l'édition passée (2026)",
+      title: "Prix (Référence 2026)",
       subtitle: "Prix financiers, récitals de saison, concerts internationaux et prix spéciaux. Dotation de référence de la IXe Édition ; la dotation définitive 2027 sera confirmée prochainement.",
-      refBadge: "Référence IXe Édition · Xe Édition 2027 à confirmer",
-      mainTitle: "Prix Principaux",
-      specialTitle: "Prix Spéciaux et Engagements Artistiques",
+      refBadge: "Édition passée (2026) · 2027 à confirmer",
+      mainTitle: "Prix Principaux (référence 2026)",
+      specialTitle: "Prix Spéciaux",
       main: [
         { rank: "1er Grand Prix", amount: "3 500 €", detail: "Dotation financière, diplôme officiel et récital lors de la saison suivante." },
         { rank: "2e Prix", amount: "2 000 €", detail: "Dotation financière, diplôme officiel et récital lors de la saison suivante." },
         { rank: "3e Prix", amount: "750 € – 1 000 €", detail: "Dotation financière et diplôme officiel (à confirmer pour 2027)." }
       ],
-      special: [
-        { name: "Prix « Claudia Montero »", value: "750 € + Publication", desc: "Meilleure interprétation d'une œuvre de compositrice en finale et publication dans Foro de Investigaciones Musicales." },
-        { name: "Prix « Harmonia del Parnàs »", value: "500 € + Concert", desc: "Prix National (concert en Espagne) et Prix International (concert à l'étranger)." },
-        { name: "Prix Zelaya Artists", value: "Représentation artistique", desc: "Contrat de représentation exclusive avec l'agence internationale Zelaya Artists." },
-        { name: "Prix du Public", value: "300 €", desc: "Décerné par le vote du public lors de la Grande Finale à Polinyà de Xúquer." },
-        { name: "Prix « Silvia Chicano »", value: "Récital au Costa Rica", desc: "Invitation à un récital lyrique international au Costa Rica." }
-      ]
+      special: []
     },
     program: {
       eyebrow: "Calendrier Xe Édition · 2027",
@@ -731,7 +701,7 @@ window.I18N = {
 
   de: {
     pageTitle: "X. Internationaler Gesangswettbewerb «Martín y Soler» · 2027 · Polinyà de Xúquer",
-    topBarDates: "X. JUBILÄUMSAUSGABE · 5. – 7. MÄRZ 2027 · POLINYÀ DE XÚQUER (VALENCIA, SPANIEN)",
+    topBarDates: "X. AUSGABE · 5. – 7. MÄRZ 2027 · POLINYÀ DE XÚQUER (VALENCIA, SPANIEN)",
     langLabel: "Sprache",
     nav: {
       home: "Start", prizes: "Preise", bases: "Ausschreibung", program: "Programm",
@@ -739,7 +709,7 @@ window.I18N = {
       contact: "Kontakt", cta: "Anmeldung 2027"
     },
     hero: {
-      kicker: "X. JUBILÄUMSAUSGABE · MUSIK · STIMME · OPER",
+      kicker: "",
       line1: "INTERNATIONALER GESANGSWETTBEWERB",
       composer: "Martín y Soler",
       subtitle: "Zehn Ausgaben im Zeichen junger internationaler Opernstimmen im Herzen Valencias.",
@@ -752,7 +722,7 @@ window.I18N = {
       days: "Tage", hours: "Std.", mins: "Min."
     },
     stats: [
-      { value: "X", label: "Jubiläumsausgabe (2017–2027)" },
+      { value: "X", label: "X. Ausgabe (2017–2027)" },
       { value: "18–35", label: "Jahre · Alle Nationalitäten" },
       { value: "+8.000 €", label: "An Preisen, Rezitalen & Verträgen*" },
       { value: "9", label: "Erfolgreiche internationale Ausgaben" }
@@ -766,24 +736,18 @@ window.I18N = {
       ageNote: "Für klassische Sängerinnen und Sänger zwischen 18 und 35 Jahren aller Nationalitäten · Zu Ehren von Vicente Martín y Soler (1754–1806)"
     },
     prizes: {
-      eyebrow: "Preisgelder & Karrierechancen",
-      title: "Preise des Wettbewerbs",
+      eyebrow: "Referenz der letzten Ausgabe (2026)",
+      title: "Preise (Referenz 2026)",
       subtitle: "Geldpreise, Liederabende, internationale Konzerte und Sonderpreise. Referenzwerte der IX. Ausgabe; die endgültige Dotierung für 2027 wird in Kürze bestätigt.",
-      refBadge: "Referenz IX. Ausgabe · X. Ausgabe 2027 in Kürze bestätigt",
-      mainTitle: "Hauptpreise",
-      specialTitle: "Sonderpreise & Künstlerische Engagements",
+      refBadge: "Ausgabe 2026 · 2027 noch zu bestätigen",
+      mainTitle: "Hauptpreise (Referenz 2026)",
+      specialTitle: "Sonderpreise",
       main: [
         { rank: "1. Hauptpreis", amount: "3.500 €", detail: "Preisgeld, Urkunde und Rezital in der kommenden Saison." },
         { rank: "2. Preis", amount: "2.000 €", detail: "Preisgeld, Urkunde und Rezital in der kommenden Saison." },
         { rank: "3. Preis", amount: "750 € – 1.000 €", detail: "Preisgeld und Urkunde (Dotierung 2027 vorbehaltlich der neuen Ausschreibung)." }
       ],
-      special: [
-        { name: "«Claudia Montero»-Preis", value: "750 € + Publikation", desc: "Beste Interpretation eines Werkes einer Komponistin im Finale sowie Veröffentlichung in Foro de Investigaciones Musicales." },
-        { name: "«Harmonia del Parnàs»-Preise", value: "500 € + Konzert", desc: "Nationaler Preis (Konzert in Spanien) und Internationaler Preis (Konzert im Ausland)." },
-        { name: "Zelaya Artists Preis", value: "Künstlermanagement", desc: "Exklusiver Vertretungsvertrag mit der internationalen Agentur Zelaya Artists." },
-        { name: "Publikumspreis", value: "300 €", desc: "Verliehen durch Publikumsabstimmung beim Großen Finale in Polinyà de Xúquer." },
-        { name: "«Silvia Chicano»-Preis", value: "Rezital in Costa Rica", desc: "Einladung zu einem internationalen Gesangsrezital in Costa Rica." }
-      ]
+      special: []
     },
     program: {
       eyebrow: "Zeitplan X. Ausgabe · 2027",
@@ -866,7 +830,7 @@ window.I18N = {
 
   ru: {
     pageTitle: "X Международный конкурс вокалистов «Мартин-и-Солер» · 2027 · Полинья-де-Шукер",
-    topBarDates: "X ЮБИЛЕЙНЫЙ КОНКУРС · 5 – 7 МАРТА 2027 · ПОЛИНЬЯ-ДЕ-ШУКЕР (ВАЛЕНСИЯ, ИСПАНИЯ)",
+    topBarDates: "X КОНКУРС · 5 – 7 МАРТА 2027 · ПОЛИНЬЯ-ДЕ-ШУКЕР (ВАЛЕНСИЯ, ИСПАНИЯ)",
     langLabel: "Язык",
     nav: {
       home: "Главная", prizes: "Премии", bases: "Положение", program: "Программа",
@@ -874,7 +838,7 @@ window.I18N = {
       contact: "Контакты", cta: "Регистрация 2027"
     },
     hero: {
-      kicker: "X ЮБИЛЕЙНЫЙ КОНКУРС · МУЗЫКА · ГОЛОС · ОПЕРА",
+      kicker: "",
       line1: "МЕЖДУНАРОДНЫЙ КОНКУРС ВОКАЛИСТОВ",
       composer: "Мартин-и-Солер",
       subtitle: "Десять лет открытия и поддержки выдающихся оперных голосов будущего в сердце Валенсии.",
@@ -887,7 +851,7 @@ window.I18N = {
       days: "Дней", hours: "Часов", mins: "Мин"
     },
     stats: [
-      { value: "X", label: "Юбилейный конкурс (2017–2027)" },
+      { value: "X", label: "Десятый конкурс (2017–2027)" },
       { value: "18–35", label: "Лет · Любое гражданство" },
       { value: "+8 000 €", label: "Премии, концерты и контракты*" },
       { value: "9", label: "Проведённых международных конкурсов" }
@@ -895,30 +859,24 @@ window.I18N = {
     stageCallout: {
       eyebrow: "Ваша сцена в 2027 году",
       title: "Выступите перед художественными руководителями оперных театров, агентами и продюсерами",
-      text: "Международный конкурс вокалистов «Мартин-и-Солер» открывает молодым оперным певцам со всего мира путь на профессиональную сцену Европы и Америки. Официальное положение и приём заявок на X юбилейный конкурс откроются совсем скоро.",
+      text: "Международный конкурс вокалистов «Мартин-и-Солер» открывает молодым оперным певцам со всего мира путь на профессиональную сцену Европы и Америки. Официальное положение и приём заявок на X конкурс откроются совсем скоро.",
       btnNotify: "Запросить уведомление об открытии",
       btnPoster: "Официальная афиша X конкурса",
       ageNote: "Для академических вокалистов от 18 до 35 лет из любой страны · Памяти Висенте Мартина-и-Солера (1754–1806)"
     },
     prizes: {
-      eyebrow: "Награды и профессиональные перспективы",
-      title: "Премии конкурса",
+      eyebrow: "Ориентир прошлогоднего конкурса (2026)",
+      title: "Премии (ориентир 2026)",
       subtitle: "Денежные премии, сольные концерты, международные ангажементы и специальные награды. Ориентир по итогам IX конкурса; окончательный призовой фонд X конкурса (2027) будет подтверждён в новом положении.",
-      refBadge: "Ориентир IX конкурса · Премии 2027 уточняются",
-      mainTitle: "Основные премии",
-      specialTitle: "Специальные премии и артистические контракты",
+      refBadge: "Прошлогодний конкурс (2026) · 2027 уточняется",
+      mainTitle: "Основные премии (ориентир 2026)",
+      specialTitle: "Специальные премии",
       main: [
         { rank: "I премия (Гран-при)", amount: "3 500 €", detail: "Денежная премия, диплом лауреата и сольный концерт в следующем сезоне." },
         { rank: "II премия", amount: "2 000 €", detail: "Денежная премия, диплом лауреата и сольный концерт в следующем сезоне." },
         { rank: "III премия", amount: "750 € – 1 000 €", detail: "Денежная премия и диплом (размер премии 2027 будет подтверждён в положении)." }
       ],
-      special: [
-        { name: "Премия «Клаудия Монтеро»", value: "750 € + Публикация", desc: "За лучшее исполнение произведения женщины-композитора в финале и публикацию в журнале Foro de Investigaciones Musicales." },
-        { name: "Премии «Harmonia del Parnàs»", value: "500 € + Концерт", desc: "Национальная премия (концерт в Испании) и Международная премия (концерт за рубежом)." },
-        { name: "Премия Zelaya Artists", value: "Агентский контракт", desc: "Контракт на эксклюзивное представление с международным агентством Zelaya Artists." },
-        { name: "Приз зрительских симпатий", value: "300 €", desc: "Присуждается по итогам голосования публики на Большом финале в Полинья-де-Шукер." },
-        { name: "Премия «Сильвия Чикано»", value: "Концерт в Коста-Рике", desc: "Приглашение на международный сольный концерт в Коста-Рике." }
-      ]
+      special: []
     },
     program: {
       eyebrow: "Календарь X конкурса · 2027",
@@ -931,7 +889,7 @@ window.I18N = {
       ],
       jury2027Badge: "Скоро",
       jury2027Title: "Международное жюри · X конкурс (2027)",
-      jury2027Text: "В состав жюри X юбилейного конкурса вновь войдут признанные художественные руководители, агенты, директора фестивалей и вокальные педагоги из Европы и Америки. Имена будут объявлены в ближайшее время.",
+      jury2027Text: "В состав жюри X конкурса вновь войдут признанные художественные руководители, агенты, директора фестивалей и вокальные педагоги из Европы и Америки. Имена будут объявлены в ближайшее время.",
       jury2027Btn: "Посмотреть жюри IX конкурса (2026)"
     },
     bases: {
@@ -1015,7 +973,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Mantente informado · X Edición (2027)",
       title: "Sé el primero en saber cuándo abren las inscripciones",
-      text: "Estamos ultimando las bases oficiales y validando los premios de nuestra X Edición Aniversario. Déjanos tus datos y te avisaremos por correo electrónico en el mismo instante en que abramos la convocatoria.",
+      text: "Estamos ultimando las bases oficiales y validando los premios de la X Edición. Déjanos tus datos y te avisaremos por correo electrónico en el mismo instante en que abramos la convocatoria.",
       perks: [
         "Aviso inmediato de apertura de inscripciones y plazos 2027",
         "Bases oficiales y dotación definitiva de premios tan pronto se validen",
@@ -1033,9 +991,14 @@ window.I18N_EXTRA = {
       err: "No pudimos enviar automáticamente. Puedes escribirnos directamente a concurscantpx@gmail.com."
     },
     prizesBanner: {
-      title: "Premios de la edición anterior (2026) — Sujetos a cambios en 2027",
+      title: "Todos los premios mostrados son de la edición pasada (2026) y están sujetos a confirmación en 2027",
       text: "La dotación definitiva de la X Edición (2027) está actualmente en fase de validación y puede sufrir modificaciones. Los premios que ves a continuación corresponden a la IX Edición (2026) a título orientativo.",
       btn: "Recibir premios 2027 al publicarse"
+    },
+    specialNotice: {
+      title: "Premios especiales — Se anunciarán próximamente",
+      text: "Además de los premios principales, la X Edición (2027) contará con diversos premios especiales que se darán a conocer próximamente junto con las bases oficiales. Mientras tanto, puedes tomar como referencia orientativa los premios concedidos en la edición pasada (2026).",
+      btn: "Ver palmarés de 2026"
     },
     contactSending: "Enviando mensaje...",
     contactSent: "¡Mensaje enviado! Hemos recibido tu consulta y te responderemos muy pronto."
@@ -1052,7 +1015,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Stay Informed · 10th Edition (2027)",
       title: "Be the first to know when 2027 registration opens",
-      text: "We are finalizing the official rules and validating the 10th Anniversary prize awards. Leave your email below and we will notify you the moment applications open.",
+      text: "We are finalizing the official rules and validating the 10th Edition prize awards. Leave your email below and we will notify you the moment applications open.",
       perks: [
         "Priority alert when 2027 online registration opens",
         "Official rules and confirmed 2027 prizes as soon as finalized",
@@ -1070,9 +1033,14 @@ window.I18N_EXTRA = {
       err: "Could not send automatically. Please email us directly at concurscantpx@gmail.com."
     },
     prizesBanner: {
-      title: "Previous Edition Prizes (2026) — Subject to change for 2027",
+      title: "All prizes shown are from last year's edition (2026) and remain subject to confirmation for 2027",
       text: "The final prize awards for the 10th Edition (2027) are currently under validation and subject to change. The awards listed below are from the 9th Edition (2026) for reference only.",
       btn: "Get 2027 prizes by email"
+    },
+    specialNotice: {
+      title: "Special Prizes — To be announced soon",
+      text: "Alongside the main awards, the 10th Edition (2027) will include several special prizes to be announced shortly together with the official rules. In the meantime, you may consult last year's awards (2026) as a general reference.",
+      btn: "View 2026 winners"
     },
     contactSending: "Sending message...",
     contactSent: "Message sent! We have received your inquiry and will reply soon."
@@ -1089,7 +1057,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Mantín-te informat · X Edició (2027)",
       title: "Sigues el primer a saber quan òbriguen les inscripcions",
-      text: "Estem ultimant les bases oficials i validant els premis de la X Edició Aniversari. Deixa'ns el teu correu i t'avisarem tan prompte com s'òbriga la convocatòria.",
+      text: "Estem ultimant les bases oficials i validant els premis de la X Edició. Deixa'ns el teu correu i t'avisarem tan prompte com s'òbriga la convocatòria.",
       perks: [
         "Avís immediat d'obertura d'inscripcions i terminis 2027",
         "Bases oficials i dotació definitiva de premis en validar-se",
@@ -1107,9 +1075,14 @@ window.I18N_EXTRA = {
       err: "No hem pogut enviar automàticament. Pots escriure'ns a concurscantpx@gmail.com."
     },
     prizesBanner: {
-      title: "Premis de l'edició anterior (2026) — Subjectes a canvis el 2027",
+      title: "Tots els premis mostrats són de l'edició passada (2026) i estan subjectes a confirmació el 2027",
       text: "La dotació definitiva de la X Edició (2027) està en fase de validació i pot patir modificacions. Els premis mostrats a continuació corresponen a la IX Edició (2026) com a referència orientativa.",
       btn: "Rebre els premis 2027 per correu"
+    },
+    specialNotice: {
+      title: "Premis especials — S'anunciaran pròximament",
+      text: "A més dels premis principals, la X Edició (2027) comptarà amb diversos premis especials que es donaran a conéixer pròximament juntament amb les bases oficials. Mentrestant, pots prendre com a referència orientativa els premis de l'edició passada (2026).",
+      btn: "Veure palmarés de 2026"
     },
     contactSending: "Enviant missatge...",
     contactSent: "Missatge enviat! Hem rebut la teua consulta i et respondrem ben prompte."
@@ -1144,9 +1117,14 @@ window.I18N_EXTRA = {
       err: "Não foi possível enviar automaticamente. Você pode escrever para concurscantpx@gmail.com."
     },
     prizesBanner: {
-      title: "Prêmios da edição anterior (2026) — Sujeitos a alterações em 2027",
+      title: "Todos os prêmios exibidos são da edição passada (2026) e estão sujeitos a confirmação em 2027",
       text: "A premiação definitiva da X Edição (2027) ainda está em fase de validação e pode sofrer alterações. Os valores exibidos abaixo são da edição passada (2026) apenas como referência orientativa.",
       btn: "Receber prêmios 2027 por e-mail"
+    },
+    specialNotice: {
+      title: "Prêmios especiais — Em breve",
+      text: "Além dos prêmios principais, a X Edição (2027) contará com diversos prêmios especiais que serão divulgados em breve junto com o regulamento oficial. Por enquanto, você pode usar como referência orientativa os prêmios da edição passada (2026).",
+      btn: "Ver premiados de 2026"
     },
     contactSending: "Enviando mensagem...",
     contactSent: "Mensagem enviada! Recebemos seu contato e responderemos em breve."
@@ -1181,9 +1159,14 @@ window.I18N_EXTRA = {
       err: "Envoi automatique impossible. Écrivez-nous directement à concurscantpx@gmail.com."
     },
     prizesBanner: {
-      title: "Prix de l'édition précédente (2026) — Sous réserve de modifications en 2027",
+      title: "Tous les prix présentés proviennent de l'édition passée (2026) et restent soumis à confirmation pour 2027",
       text: "La dotation définitive de la Xe Édition (2027) est en cours de validation et peut être modifiée. Les prix ci-dessous correspondent à la IXe Édition (2026) à titre indicatif.",
       btn: "Recevoir les prix 2027 par e-mail"
+    },
+    specialNotice: {
+      title: "Prix spéciaux — Annoncés prochainement",
+      text: "En plus des prix principaux, la Xe Édition (2027) comprendra plusieurs prix spéciaux qui seront dévoilés prochainement avec le règlement officiel. En attendant, vous pouvez consulter les prix de l'édition passée (2026) à titre indicatif.",
+      btn: "Voir le palmarès 2026"
     },
     contactSending: "Envoi du message...",
     contactSent: "Message envoyé ! Nous avons bien reçu votre demande et vous répondrons rapidement."
@@ -1200,7 +1183,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Auf dem Laufenden bleiben · X. Ausgabe (2027)",
       title: "Erfahren Sie als Erster, wann die Anmeldung 2027 startet",
-      text: "Wir finalisieren derzeit die offizielle Ausschreibung und bestätigen die Preise der X. Jubiläumsausgabe. Hinterlassen Sie Ihre E-Mail für eine sofortige Benachrichtigung.",
+      text: "Wir finalisieren derzeit die offizielle Ausschreibung und bestätigen die Preise der X. Ausgabe. Hinterlassen Sie Ihre E-Mail für eine sofortige Benachrichtigung.",
       perks: [
         "Sofortige Benachrichtigung zum Anmeldestart 2027",
         "Offizielle Ausschreibung und endgültige Preise direkt nach Freigabe",
@@ -1218,9 +1201,14 @@ window.I18N_EXTRA = {
       err: "Automatischer Versand fehlgeschlagen. Bitte schreiben Sie an concurscantpx@gmail.com."
     },
     prizesBanner: {
-      title: "Preise der letzten Ausgabe (2026) — Änderungen für 2027 vorbehalten",
+      title: "Alle genannten Preise stammen aus dem Vorjahr (2026) und stehen für 2027 unter Vorbehalt der Bestätigung",
       text: "Die endgültige Preisdotierung der X. Ausgabe (2027) befindet sich derzeit in der Abstimmung und kann sich noch ändern. Die unten stehenden Preise dienen als Orientierung aus 2026.",
       btn: "Preise 2027 per E-Mail erhalten"
+    },
+    specialNotice: {
+      title: "Sonderpreise — Bekanntgabe in Kürze",
+      text: "Neben den Hauptpreisen wird die X. Ausgabe (2027) verschiedene Sonderpreise vergeben, die in Kürze zusammen mit der offiziellen Ausschreibung bekannt gegeben werden. Zur Orientierung dienen vorerst die Preise der letzten Ausgabe (2026).",
+      btn: "Preisträger 2026 ansehen"
     },
     contactSending: "Nachricht wird gesendet...",
     contactSent: "Nachricht gesendet! Wir haben Ihre Anfrage erhalten und melden uns bald."
@@ -1237,7 +1225,7 @@ window.I18N_EXTRA = {
     alert: {
       kicker: "Будьте в курсе · X конкурс (2027)",
       title: "Узнайте первыми об открытии регистрации 2027",
-      text: "Мы завершаем подготовку официального положения и утверждение премий X юбилейного конкурса. Оставьте свой e-mail, и мы сразу сообщим об открытии приёма заявок.",
+      text: "Мы завершаем подготовку официального положения и утверждение премий X конкурса. Оставьте свой e-mail, и мы сразу сообщим об открытии приёма заявок.",
       perks: [
         "Мгновенное уведомление об открытии регистрации и сроках 2027",
         "Официальное положение и утверждённые премии сразу после публикации",
@@ -1255,9 +1243,14 @@ window.I18N_EXTRA = {
       err: "Не удалось отправить автоматически. Напишите нам напрямую: concurscantpx@gmail.com."
     },
     prizesBanner: {
-      title: "Премии прошлого конкурса (2026) — возможны изменения в 2027",
+      title: "Все указанные премии относятся к прошлому году (2026) и подлежат подтверждению для 2027 года",
       text: "Окончательный состав премий X конкурса (2027) находится на стадии утверждения и может быть изменён. Ниже приведены награды IX конкурса (2026) в качестве ориентира.",
       btn: "Получить список премий 2027"
+    },
+    specialNotice: {
+      title: "Специальные премии — будут объявлены в ближайшее время",
+      text: "Помимо основных наград, в X конкурсе (2027) будет предусмотрен ряд специальных премий, которые мы объявим в ближайшее время вместе с официальным положением. Пока вы можете ориентироваться на награды прошлогоднего конкурса (2026).",
+      btn: "Лауреаты 2026 года"
     },
     contactSending: "Отправка сообщения...",
     contactSent: "Сообщение отправлено! Мы получили ваш запрос и скоро ответим."
