@@ -8,10 +8,14 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fnanndo.github.io/concurso-martin-soler-2027/" />
   <meta property="og:title" content="X Concurso Internacional de Canto «Martín y Soler» · 2027" />
   <meta property="og:description" content="5–7 de marzo de 2027 · Polinyà de Xúquer (Valencia). X Edición Aniversario impulsando el talento lírico internacional." />
-  <meta property="og:image" content="assets/img/brand/og_site.jpg" />
+  <meta property="og:image" content="https://fnanndo.github.io/concurso-martin-soler-2027/assets/img/brand/og_site.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://fnanndo.github.io/concurso-martin-soler-2027/assets/img/brand/og_site.jpg" />
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23B21212'/><text x='50' y='74' text-anchor='middle' font-size='68' font-family='Georgia,serif' fill='%23F4EDE0'>X</text></svg>" />
 
@@ -74,7 +78,7 @@
   <main>
     <!-- ================= HERO — PROPUESTA 2 ROJO CARMÍN EDITORIAL ================= -->
     <section id="inicio" class="hero">
-      <div class="hero-ribbon" aria-hidden="true">X EDICIÓN · MMXXVII</div>
+      <div class="hero-ribbon" id="heroRibbon" aria-hidden="true">X EDICIÓN · MMXXVII</div>
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="hero-kicker" id="heroKicker">X EDICIÓN ANIVERSARIO · MÚSICA · VOZ · ÓPERA</p>
@@ -190,7 +194,7 @@
             <img id="stagePosterImg" src="assets/img/brand/cartel_x_es.jpg" alt="Cartel oficial X Edición" loading="lazy" />
           </button>
           <div class="poster-caption">
-            <span>X Edición · 5–7 marzo 2027</span>
+            <span id="stagePosterCaption">X Edición · 5–7 marzo 2027</span>
             <button type="button" class="modal-close" id="stagePosterZoomBtn" style="padding:0.25rem 0.6rem;min-height:30px">Ampliar</button>
           </div>
         </div>
@@ -417,6 +421,7 @@
           <div class="contact-form-card">
             <h3 id="contactFormTitle">Enviar consulta o solicitar aviso 2027</h3>
             <form id="contactForm" class="form-grid">
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
               <div class="field">
                 <label for="cName" id="lblName">Nombre completo</label>
                 <input type="text" id="cName" required autocomplete="name" />
@@ -460,7 +465,7 @@
         <a href="mailto:concurscantpx@gmail.com">concurscantpx@gmail.com</a>
         <a href="https://www.instagram.com/concurscantpx/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/ConcursCantPX" target="_blank" rel="noopener">Facebook</a>
-        <a href="#bases">Bases &amp; PDFs</a>
+        <a href="#bases" id="footerBasesLink">Bases &amp; PDFs</a>
         <a href="#historico">2017–2026</a>
       </div>
     </div>

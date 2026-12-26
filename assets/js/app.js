@@ -142,6 +142,10 @@
     document.getElementById("aCountry").placeholder = ex.alert.fCountryPh;
     document.getElementById("alertSubmitBtn").textContent = ex.alert.btn;
     document.getElementById("floatingAlertText").textContent = ex.floatingPill;
+    const heroRibbon = document.getElementById("heroRibbon");
+    if (heroRibbon) heroRibbon.textContent = ex.heroRibbon;
+    const footerBasesLink = document.getElementById("footerBasesLink");
+    if (footerBasesLink) footerBasesLink.textContent = ex.footerBasesLink;
 
     // Stage Callout + Poster
     document.getElementById("stageEyebrow").textContent = t.stageCallout.eyebrow;
@@ -153,6 +157,12 @@
     const posterThumb = document.getElementById("stagePosterImg");
     posterThumb.src = meta.poster;
     posterThumb.alt = `${t.hero.line1} ${t.hero.composer}`;
+    const posterCap = document.getElementById("stagePosterCaption");
+    if (posterCap) posterCap.textContent = ex.posterCaption;
+    const posterZoomBtn = document.getElementById("stagePosterZoomBtn");
+    if (posterZoomBtn) posterZoomBtn.textContent = ex.posterZoom;
+    const posterBtn = document.getElementById("stagePosterBtn");
+    if (posterBtn) posterBtn.setAttribute("aria-label", ex.posterAria);
 
     // Prizes (with transparent 2026 reference banner)
     document.getElementById("prizesEyebrow").textContent = t.prizes.eyebrow;
@@ -239,7 +249,7 @@
     document.getElementById("newsSub").textContent = t.news.subtitle;
     document.getElementById("newsGrid").innerHTML = DATA.news.map(n => `
       <article class="news-card">
-        <img class="news-img" src="${n.image}" alt="${n.title}" loading="lazy" />
+        <img class="news-img${n.isPoster ? ' is-poster' : ''}" src="${n.image}" alt="${n.title}" loading="lazy" />
         <div class="news-body">
           <div class="news-meta">
             <span>${n.tag}</span>
@@ -452,7 +462,7 @@
     if (!item) return;
     document.getElementById("newsModalTitle").textContent = item.title;
     document.getElementById("newsModalBody").innerHTML = `
-      <img class="article-cover" src="${item.image}" alt="${item.title}" />
+      <img class="article-cover${item.isPoster ? ' is-poster' : ''}" src="${item.image}" alt="${item.title}" />
       <p style="font-size:0.74rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--crimson);margin:0 0 1rem">
         ${item.tag} · ${item.date}
       </p>
@@ -631,6 +641,8 @@
 
   contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const honeyEl = contactForm.querySelector('input[name="_honey"]');
+    if (honeyEl && honeyEl.value) return;
     const ex = (window.I18N_EXTRA && window.I18N_EXTRA[currentLang]) || window.I18N_EXTRA.es;
     const inq = composeInquiry();
 
@@ -683,6 +695,19 @@
       contactFeedback.textContent = "concurscantpx@gmail.com";
     }
   });
+
+  // Show floating pill cleanly after scrolling past hero (avoids crowding mobile countdown)
+  const floatingPill = document.getElementById("floatingAlertPill");
+  const heroSection = document.getElementById("inicio");
+  if (floatingPill && heroSection && "IntersectionObserver" in window) {
+    floatingPill.classList.add("is-hidden");
+    const heroObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        floatingPill.classList.toggle("is-hidden", entry.isIntersecting);
+      });
+    }, { threshold: 0.25 });
+    heroObs.observe(heroSection);
+  }
 
   // Boot
   setLanguage(currentLang, false);

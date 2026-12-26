@@ -323,6 +323,7 @@ window.SITE_DATA = {
       date: "01 Abr 2026",
       tag: "V Jornadas · 2026",
       image: "assets/img/noticias/jornadas_2026_cover.jpg",
+      isPoster: true,
       title: "V Jornadas Internacionales de Profesionales del Canto Lírico",
       excerpt: "Conferencias, mesas redondas, talleres de recitativo, casting y coaching vocal en el IVC y Clemente Pianos (Valencia), reuniendo a programadores, directores y cantantes.",
       paragraphs: [
@@ -336,6 +337,7 @@ window.SITE_DATA = {
       date: "29 Mar 2026",
       tag: "Orientación · 2026",
       image: "assets/img/noticias/sesiones_2026_cover.jpg",
+      isPoster: true,
       title: "Sesiones informativas online para aspirantes al Concurso Martín y Soler",
       excerpt: "Encuentros abiertos en línea dirigidos a cantantes internacionales para resolver dudas sobre repertorio, fases, premios y preparación artística.",
       paragraphs: [
@@ -349,6 +351,7 @@ window.SITE_DATA = {
       date: "02 Mar 2026",
       tag: "Convocatoria · 2026",
       image: "assets/img/noticias/inscripciones_2026_cover.jpg",
+      isPoster: true,
       title: "Convocatoria histórica de la IX Edición en Polinyà de Xúquer",
       excerpt: "Rindiendo homenaje al compositor valenciano Vicente Martín y Soler (1754–1806), el certamen reafirmó su vocación de revelar voces y tender puentes internacionales.",
       paragraphs: [
