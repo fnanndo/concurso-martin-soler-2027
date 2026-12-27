@@ -303,8 +303,20 @@ section{position:relative;padding:6.5rem 1.4rem}
 .archive-line .yr:hover{color:var(--red);border-color:var(--red)}
 .archive-line .yr.now{color:var(--red);border-color:var(--red)}
 .apoyos{background:#fffdf7;border-top:1px solid var(--line);padding:4.5rem 1.4rem}
-.apoyos .list{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:center;text-align:center;margin-top:2rem}
-.apoyos .list span{font-family:var(--caps);letter-spacing:.16em;font-size:.92rem;color:var(--petrol)}
+.apoyos .logos-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2rem 2.8rem;
+  max-width:1040px;margin:2.4rem auto 0}
+.apoyos .logo-item{display:flex;align-items:center;justify-content:center;padding:.35rem .5rem}
+.apoyos .logo-item img{width:auto;height:auto;max-height:58px;max-width:195px;object-fit:contain;
+  mix-blend-mode:multiply;opacity:.92;transition:opacity .25s ease}
+.apoyos .logo-item img.logo-tall{max-height:68px}
+.apoyos .logo-item img.logo-wide{max-height:46px;max-width:235px}
+.apoyos .logo-item img:hover{opacity:1}
+@media (max-width:640px){
+  .apoyos .logos-grid{gap:1.5rem 1.8rem}
+  .apoyos .logo-item img{max-height:48px;max-width:155px}
+  .apoyos .logo-item img.logo-tall{max-height:58px}
+  .apoyos .logo-item img.logo-wide{max-height:38px;max-width:195px}
+}
 .apoyos h2{font-family:var(--serif);font-weight:500;font-size:2rem;text-align:center;margin:0}
 footer{background:var(--petrol);color:#e9dcc2;padding:4.5rem 1.4rem 5.2rem;position:relative;overflow:hidden}
 footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;position:relative;z-index:1}
@@ -669,12 +681,14 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
 <section class="apoyos stack">
   <div class="wrap reveal">
     <h2>Organización y respaldo institucional</h2>
-    <div class="list">
-      <span>Ajuntament de Polinyà de Xúquer</span>
-      <span>AC/E · PICE</span>
-      <span>INAEM · Ministerio de Cultura</span>
-      <span>TEMPUS</span>
-      <span>Harmonia del Parnàs</span>
+    <div class="logos-grid" aria-label="Logotipos institucionales oficiales">
+      <div class="logo-item"><img class="logo-tall" src="assets/img/muse/logos/01_polinya.png" width="197" height="160" loading="lazy" decoding="async" alt="Ajuntament de Polinyà de Xúquer" /></div>
+      <div class="logo-item"><img src="assets/img/muse/logos/02_ace_pice.png" width="460" height="122" loading="lazy" decoding="async" alt="AC/E · PICE Acción Cultural Española" /></div>
+      <div class="logo-item"><img class="logo-wide" src="assets/img/muse/logos/03_inaem.png" width="460" height="81" loading="lazy" decoding="async" alt="Ministerio de Cultura · INAEM" /></div>
+      <div class="logo-item"><img src="assets/img/muse/logos/04_tempus.png" width="291" height="160" loading="lazy" decoding="async" alt="TEMPUS · Centro de Investigación y Difusión Musical" /></div>
+      <div class="logo-item"><img class="logo-tall" src="assets/img/muse/logos/05_harmonia.png" width="287" height="160" loading="lazy" decoding="async" alt="Harmonia del Parnàs" /></div>
+      <div class="logo-item"><img src="assets/img/muse/logos/06_generalitat.png" width="333" height="139" loading="lazy" decoding="async" alt="Generalitat Valenciana" /></div>
+      <div class="logo-item"><img src="assets/img/muse/logos/07_ivc.png" width="261" height="109" loading="lazy" decoding="async" alt="Institut Valencià de Cultura" /></div>
     </div>
   </div>
 </section>
