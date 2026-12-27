@@ -306,7 +306,7 @@ section{position:relative;padding:6.5rem 1.4rem}
 .apoyos .list{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:center;text-align:center;margin-top:2rem}
 .apoyos .list span{font-family:var(--caps);letter-spacing:.16em;font-size:.92rem;color:var(--petrol)}
 .apoyos h2{font-family:var(--serif);font-weight:500;font-size:2rem;text-align:center;margin:0}
-footer{background:var(--petrol);color:#e9dcc2;padding:4.5rem 1.4rem 3rem;position:relative;overflow:hidden}
+footer{background:var(--petrol);color:#e9dcc2;padding:4.5rem 1.4rem 5.2rem;position:relative;overflow:hidden}
 footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;position:relative;z-index:1}
 footer .big{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.12;font-weight:500;margin:0}
 footer .big em{color:#e8b4b8}
@@ -330,7 +330,7 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
 .stack{position:sticky;top:0;margin-top:clamp(3.5rem,9vw,7rem);
   border-radius:2rem 2rem 0 0;border-top:1px solid rgba(250,244,232,.14);
   box-shadow:0 -18px 44px -18px rgba(0,0,0,.42);
-  transform-origin:center top}
+  transform-origin:center top;isolation:isolate;backface-visibility:hidden}
 /* Escurecimento da folha coberta: overlay composto (opacity), nunca
    filter:brightness animado, que repinta a secção inteira a cada frame. */
 .stack-dim{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:0;
@@ -340,9 +340,17 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
 .stack.is-active>.stack-dim{will-change:opacity}
 .stack:first-child{margin-top:0;border-radius:0;border-top:0;box-shadow:none}
 .sheet-intro{background:var(--paper);overflow:hidden}
-#premios,#bases,#archivo{background:var(--paper)}
-@media (max-width:1020px){
-  .stack{border-radius:1.4rem 1.4rem 0 0;box-shadow:0 -12px 28px -14px rgba(0,0,0,.38)}
+#inicio,#escenario,#premios,#programa,#bases,#archivo,.apoyos{background:var(--paper)}
+/* Em telemóveis / ecrãs touch: remove position:sticky + scale() em folhas longas
+   (evita estouro de tiles GPU, piscadas e sobreposição de texto no Chrome/Brave Android),
+   mantendo o visual de folhas arredondadas empilhadas com sombra e scroll a 60fps. */
+@media (max-width:1020px),(hover:none){
+  .stack{position:relative!important;top:auto!important;margin-top:-1.4rem;
+    border-radius:1.4rem 1.4rem 0 0;box-shadow:0 -10px 26px -12px rgba(0,0,0,.32);
+    transform:none!important;will-change:auto!important;visibility:visible!important}
+  .stack:first-child{margin-top:0;border-radius:0;box-shadow:none}
+  .stack-dim{display:none!important}
+  .jury{position:static;top:auto}
   .hero-x{will-change:auto}
 }
 @media (prefers-reduced-motion:reduce){.stack.is-active{will-change:auto}.stack-dim{display:none}}
@@ -774,22 +782,35 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
      requestAnimationFrame, só transform/opacity animados, will-change
      apenas nas folhas da transição em curso. */
   var stacks = Array.prototype.slice.call(document.querySelectorAll(".stack"));
-  var dims = stacks.map(function(el){
+  var smallScreen = window.matchMedia("(max-width:1020px), (hover:none)");
+  var dims = stacks.map(function(el, idx){
+    el.style.zIndex = String(idx + 1);
     var d = document.createElement("div");
     d.className = "stack-dim"; d.setAttribute("aria-hidden", "true");
     el.appendChild(d);
     return d;
   });
-  var vh = window.innerHeight, docH = 0;
+  var vh = window.innerHeight, vw = window.innerWidth, docH = 0;
   var natTop = [], margins = [], curP = [], tgtP = [], appliedP = [], activeNow = [];
   stacks.forEach(function(){ curP.push(0); tgtP.push(0); appliedP.push(-1); activeNow.push(false); });
 
+  function isDeckEnabled(){ return !reduced && !smallScreen.matches; }
+
+  function clearDeck(){
+    stacks.forEach(function(el, idx){
+      if(el._stickyTop !== null){ el._stickyTop = null; el.style.top = ""; }
+      if(el.style.transform) el.style.transform = "";
+      if(el.style.visibility) el.style.visibility = "";
+      if(dims[idx].style.opacity) dims[idx].style.opacity = "";
+      if(activeNow[idx]){ activeNow[idx] = false; el.classList.remove("is-active"); }
+      curP[idx] = 0; tgtP[idx] = 0; appliedP[idx] = -1;
+    });
+  }
+
   function measure(forceMargins){
     vh = window.innerHeight;
-    /* As folhas são consecutivas no documento: a posição natural de cada
-       uma é a soma das alturas e margens das anteriores. offsetHeight é
-       altura de layout (ignora o scale da transição), por isso a cache
-       continua válida mesmo com uma folha encolhida. */
+    docH = document.documentElement.scrollHeight - vh;
+    if(!isDeckEnabled()){ clearDeck(); return; }
     var cursor = 0;
     stacks.forEach(function(el, i){
       if(i > 0){
@@ -802,10 +823,10 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
       var top = Math.min(0, vh - el.offsetHeight);
       if(el._stickyTop !== top){ el._stickyTop = top; el.style.top = top + "px"; }
     });
-    docH = document.documentElement.scrollHeight - vh;
   }
 
   function targets(){
+    if(!isDeckEnabled()) return;
     var y = window.scrollY;
     for(var i = 1; i < stacks.length; i++){
       var p = (y + vh - natTop[i]) / vh;
@@ -814,6 +835,7 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
   }
 
   function apply(){
+    if(!isDeckEnabled()) return;
     for(var i = 1; i < stacks.length; i++){
       var p = curP[i];
       if(Math.abs(p - appliedP[i]) < 0.0004 && appliedP[i] >= 0) continue;
@@ -822,20 +844,25 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
       if(p <= 0.0005){
         if(prev.style.transform) prev.style.transform = "";
         if(dims[i-1].style.opacity) dims[i-1].style.opacity = "";
+        if(prev.style.visibility) prev.style.visibility = "";
+      } else if(p >= 0.9995){
+        prev.style.visibility = "hidden";
+        if(prev.style.transform) prev.style.transform = "";
+        if(dims[i-1].style.opacity) dims[i-1].style.opacity = "";
       } else {
-        var e = p * p * (3 - 2 * p); /* smoothstep: entrada e saída macias */
+        if(prev.style.visibility) prev.style.visibility = "";
+        var e = p * p * (3 - 2 * p);
         prev.style.transform = "translateZ(0) scale(" + (1 - 0.06 * e).toFixed(4) + ")";
         dims[i-1].style.opacity = (0.45 * e).toFixed(4);
       }
     }
     for(var j = 0; j < stacks.length; j++){
-      var on = !reduced && ((j + 1 < stacks.length && curP[j+1] > 0.0005 && curP[j+1] < 0.9995) ||
-                            (j > 0 && curP[j] > 0.0005 && curP[j] < 0.9995));
+      var on = (j + 1 < stacks.length && curP[j+1] > 0.0005 && curP[j+1] < 0.9995) ||
+               (j > 0 && curP[j] > 0.0005 && curP[j] < 0.9995);
       if(on !== activeNow[j]){ activeNow[j] = on; stacks[j].classList.toggle("is-active", on); }
     }
   }
 
-  var smallScreen = window.matchMedia("(max-width:1020px)");
   var lastY = -1, lastHeader = null, lastTopBtn = null, lastHeroY = -1;
   function chrome(y){
     if(y === lastY) return;
@@ -845,7 +872,7 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
     progress.style.transform = "scaleX(" + (docH > 0 ? Math.min(1, y / docH) : 0).toFixed(4) + ")";
     var tb = y > 900;
     if(tb !== lastTopBtn){ lastTopBtn = tb; toTop.classList.toggle("show", tb); }
-    if(!reduced && !smallScreen.matches && y < vh * 1.2){
+    if(isDeckEnabled() && y < vh * 1.2){
       var hy = Math.round(y * 0.16 * 10) / 10;
       if(hy !== lastHeroY){
         lastHeroY = hy;
@@ -861,10 +888,8 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
     lastT = t;
     var y = window.scrollY;
     chrome(y);
-    if(reduced) return;
+    if(!isDeckEnabled()) return;
     targets();
-    /* Lerp com constante de tempo ~70ms: amacia as travadinhas do
-       scroll sem dar sensação de atraso atrás do dedo/roda. */
     var k = 1 - Math.exp(-dt / 70), moving = false;
     for(var i = 1; i < stacks.length; i++){
       var d = tgtP[i] - curP[i];
@@ -888,26 +913,35 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
       measureQueued = false;
       measure(forceMargins);
       targets();
-      if(snap){
+      if(snap && isDeckEnabled()){
         for(var i = 1; i < stacks.length; i++) curP[i] = tgtP[i];
         lastY = -1;
       }
       kick();
     });
   }
-  addEventListener("resize", function(){ remeasure(true, true); });
-  addEventListener("orientationchange", function(){ remeasure(true, true); });
+  addEventListener("resize", function(){
+    if(window.innerWidth !== vw || isDeckEnabled()){
+      vw = window.innerWidth;
+      remeasure(true, true);
+    } else {
+      docH = document.documentElement.scrollHeight - window.innerHeight;
+    }
+  });
+  addEventListener("orientationchange", function(){ vw = window.innerWidth; remeasure(true, true); });
   addEventListener("load", function(){ remeasure(true, true); });
   if(window.ResizeObserver){
-    var ro = new ResizeObserver(function(){ remeasure(false); });
+    var ro = new ResizeObserver(function(){ if(isDeckEnabled()) remeasure(false); else docH = document.documentElement.scrollHeight - window.innerHeight; });
     stacks.forEach(function(el){ ro.observe(el); });
   }
 
   measure(true);
   targets();
-  for(var i0 = 1; i0 < stacks.length; i0++) curP[i0] = tgtP[i0];
+  if(isDeckEnabled()){
+    for(var i0 = 1; i0 < stacks.length; i0++) curP[i0] = tgtP[i0];
+    apply();
+  }
   chrome(window.scrollY);
-  if(!reduced) apply();
   var form = document.getElementById("preForm"), msg = document.getElementById("formMsg"), btn = document.getElementById("preFormBtn");
   form.addEventListener("submit", function(e){
     e.preventDefault();
