@@ -341,15 +341,13 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
 .stack:first-child{margin-top:0;border-radius:0;border-top:0;box-shadow:none}
 .sheet-intro{background:var(--paper);overflow:hidden}
 #inicio,#escenario,#premios,#programa,#bases,#archivo,.apoyos{background:var(--paper)}
-/* Em telemóveis / ecrãs touch: remove position:sticky + scale() em folhas longas
-   (evita estouro de tiles GPU, piscadas e sobreposição de texto no Chrome/Brave Android),
-   mantendo o visual de folhas arredondadas empilhadas com sombra e scroll a 60fps. */
+/* Em telemóveis / ecrãs touch: MANTÉM o efeito de empilhamento (sticky + folha seguinte
+   a deslizar por cima + escurecimento suave .stack-dim), mas sem transform:scale() nem
+   will-change:transform em folhas altas (que estouravam os tiles GPU no Brave/Chrome Android). */
 @media (max-width:1020px),(hover:none){
-  .stack{position:relative!important;top:auto!important;margin-top:-1.4rem;
-    border-radius:1.4rem 1.4rem 0 0;box-shadow:0 -10px 26px -12px rgba(0,0,0,.32);
-    transform:none!important;will-change:auto!important;visibility:visible!important}
-  .stack:first-child{margin-top:0;border-radius:0;box-shadow:none}
-  .stack-dim{display:none!important}
+  .stack{border-radius:1.4rem 1.4rem 0 0;box-shadow:0 -12px 28px -14px rgba(0,0,0,.38);
+    transform:none!important;will-change:auto!important}
+  .stack.is-active{will-change:auto}
   .jury{position:static;top:auto}
   .hero-x{will-change:auto}
 }
@@ -794,23 +792,10 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
   var natTop = [], margins = [], curP = [], tgtP = [], appliedP = [], activeNow = [];
   stacks.forEach(function(){ curP.push(0); tgtP.push(0); appliedP.push(-1); activeNow.push(false); });
 
-  function isDeckEnabled(){ return !reduced && !smallScreen.matches; }
-
-  function clearDeck(){
-    stacks.forEach(function(el, idx){
-      if(el._stickyTop !== null){ el._stickyTop = null; el.style.top = ""; }
-      if(el.style.transform) el.style.transform = "";
-      if(el.style.visibility) el.style.visibility = "";
-      if(dims[idx].style.opacity) dims[idx].style.opacity = "";
-      if(activeNow[idx]){ activeNow[idx] = false; el.classList.remove("is-active"); }
-      curP[idx] = 0; tgtP[idx] = 0; appliedP[idx] = -1;
-    });
-  }
+  function useScale(){ return !reduced && !smallScreen.matches; }
 
   function measure(forceMargins){
     vh = window.innerHeight;
-    docH = document.documentElement.scrollHeight - vh;
-    if(!isDeckEnabled()){ clearDeck(); return; }
     var cursor = 0;
     stacks.forEach(function(el, i){
       if(i > 0){
@@ -823,10 +808,10 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
       var top = Math.min(0, vh - el.offsetHeight);
       if(el._stickyTop !== top){ el._stickyTop = top; el.style.top = top + "px"; }
     });
+    docH = document.documentElement.scrollHeight - vh;
   }
 
   function targets(){
-    if(!isDeckEnabled()) return;
     var y = window.scrollY;
     for(var i = 1; i < stacks.length; i++){
       var p = (y + vh - natTop[i]) / vh;
@@ -835,30 +820,35 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
   }
 
   function apply(){
-    if(!isDeckEnabled()) return;
+    var doScale = useScale();
     for(var i = 1; i < stacks.length; i++){
       var p = curP[i];
       if(Math.abs(p - appliedP[i]) < 0.0004 && appliedP[i] >= 0) continue;
       appliedP[i] = p;
       var prev = stacks[i-1];
       if(p <= 0.0005){
+        if(prev.style.visibility) prev.style.visibility = "";
         if(prev.style.transform) prev.style.transform = "";
         if(dims[i-1].style.opacity) dims[i-1].style.opacity = "";
-        if(prev.style.visibility) prev.style.visibility = "";
       } else if(p >= 0.9995){
+        /* Oculta folha 100% coberta: garante no máximo 2 folhas ativas na GPU */
         prev.style.visibility = "hidden";
         if(prev.style.transform) prev.style.transform = "";
         if(dims[i-1].style.opacity) dims[i-1].style.opacity = "";
       } else {
         if(prev.style.visibility) prev.style.visibility = "";
         var e = p * p * (3 - 2 * p);
-        prev.style.transform = "translateZ(0) scale(" + (1 - 0.06 * e).toFixed(4) + ")";
-        dims[i-1].style.opacity = (0.45 * e).toFixed(4);
+        if(doScale){
+          prev.style.transform = "translateZ(0) scale(" + (1 - 0.06 * e).toFixed(4) + ")";
+        } else if(prev.style.transform){
+          prev.style.transform = "";
+        }
+        dims[i-1].style.opacity = (0.42 * e).toFixed(4);
       }
     }
     for(var j = 0; j < stacks.length; j++){
-      var on = (j + 1 < stacks.length && curP[j+1] > 0.0005 && curP[j+1] < 0.9995) ||
-               (j > 0 && curP[j] > 0.0005 && curP[j] < 0.9995);
+      var on = doScale && ((j + 1 < stacks.length && curP[j+1] > 0.0005 && curP[j+1] < 0.9995) ||
+                           (j > 0 && curP[j] > 0.0005 && curP[j] < 0.9995));
       if(on !== activeNow[j]){ activeNow[j] = on; stacks[j].classList.toggle("is-active", on); }
     }
   }
@@ -872,7 +862,7 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
     progress.style.transform = "scaleX(" + (docH > 0 ? Math.min(1, y / docH) : 0).toFixed(4) + ")";
     var tb = y > 900;
     if(tb !== lastTopBtn){ lastTopBtn = tb; toTop.classList.toggle("show", tb); }
-    if(isDeckEnabled() && y < vh * 1.2){
+    if(useScale() && y < vh * 1.2){
       var hy = Math.round(y * 0.16 * 10) / 10;
       if(hy !== lastHeroY){
         lastHeroY = hy;
@@ -888,7 +878,7 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
     lastT = t;
     var y = window.scrollY;
     chrome(y);
-    if(!isDeckEnabled()) return;
+    if(reduced) return;
     targets();
     var k = 1 - Math.exp(-dt / 70), moving = false;
     for(var i = 1; i < stacks.length; i++){
@@ -913,15 +903,16 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
       measureQueued = false;
       measure(forceMargins);
       targets();
-      if(snap && isDeckEnabled()){
+      if(snap){
         for(var i = 1; i < stacks.length; i++) curP[i] = tgtP[i];
         lastY = -1;
       }
       kick();
     });
   }
+  /* No mobile, ignora resize apenas vertical (barra de URL a subir/descer) para não dar pulos */
   addEventListener("resize", function(){
-    if(window.innerWidth !== vw || isDeckEnabled()){
+    if(window.innerWidth !== vw || !smallScreen.matches){
       vw = window.innerWidth;
       remeasure(true, true);
     } else {
@@ -931,17 +922,15 @@ footer .legal a{color:rgba(233,220,194,.8);padding:.5rem 0;display:inline-block}
   addEventListener("orientationchange", function(){ vw = window.innerWidth; remeasure(true, true); });
   addEventListener("load", function(){ remeasure(true, true); });
   if(window.ResizeObserver){
-    var ro = new ResizeObserver(function(){ if(isDeckEnabled()) remeasure(false); else docH = document.documentElement.scrollHeight - window.innerHeight; });
+    var ro = new ResizeObserver(function(){ remeasure(false); });
     stacks.forEach(function(el){ ro.observe(el); });
   }
 
   measure(true);
   targets();
-  if(isDeckEnabled()){
-    for(var i0 = 1; i0 < stacks.length; i0++) curP[i0] = tgtP[i0];
-    apply();
-  }
+  for(var i0 = 1; i0 < stacks.length; i0++) curP[i0] = tgtP[i0];
   chrome(window.scrollY);
+  if(!reduced) apply();
   var form = document.getElementById("preForm"), msg = document.getElementById("formMsg"), btn = document.getElementById("preFormBtn");
   form.addEventListener("submit", function(e){
     e.preventDefault();
