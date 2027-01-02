@@ -1135,22 +1135,22 @@ footer .legal a{color:rgba(239,230,214,.85);padding:.5rem 0;display:inline-block
       btnEl.disabled = true;
       btnEl.textContent = "Enviando…";
       msgEl.classList.remove("show");
-      fetch("https://formsubmit.co/ajax/concurscantpx@gmail.com", {
+      fetch("https://script.google.com/macros/s/AKfycbzLwnpFcoL6h-mlwffFQ2gwTHuXF8i7vqitOQ-KUwU-lhCw6RZDdpOD5UiYGS64cosD/exec", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
-          _subject: "[ALERTA NUEVO REGISTRO 2027] " + email + " solicita aviso de apertura",
-          _replyto: email,
-          _template: "table",
-          _captcha: "false",
-          "Tipo de registro": sourceLabel,
-          "Correo electrónico": email,
-          "Fecha y hora": new Date().toLocaleString("es-ES")
+          tipo: "aviso",
+          email: email,
+          origen: sourceLabel,
+          pagina: window.location.href,
+          _honey: ""
         })
       }).then(function(res){
         if(!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
-      }).then(function(){
+      }).then(function(data){
+        if(!data || !data.ok) throw new Error((data && data.error) || "Error");
         msgEl.textContent = "¡Listo! Hemos registrado tu correo. Te avisaremos en cuanto se abra la convocatoria de la X edición (2027).";
         msgEl.classList.add("show");
         formEl.reset();
